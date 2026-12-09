@@ -331,7 +331,7 @@ export const STATIC_SINGLE_TYPES: Record<string, unknown> = {
       { label: "Projects", href: "/projects" },
       { label: "Technology", href: "/technology" },
       {
-        label: "Strategy & ESG",
+        label: "Strategy",
         href: "/development-process",
         subItems: [
           { label: "Development Process", href: "/development-process", description: "5-stage milestone delivery" },

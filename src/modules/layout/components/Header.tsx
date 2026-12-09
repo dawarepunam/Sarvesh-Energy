@@ -27,7 +27,7 @@ const STRUCTURAL_NAVIGATION: NavigationItem[] = [
   { label: "Projects", href: "/projects" },
   { label: "Technology", href: "/technology" },
   {
-    label: "Strategy & ESG",
+    label: "Strategy",
     href: "/development-process",
     subItems: [
       { label: "Development Process", href: "/development-process" },
