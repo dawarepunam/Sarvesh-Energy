@@ -118,7 +118,7 @@ export function ProcessDetails({
           type="button"
           onClick={onNext}
           disabled={!hasNext}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0c291e] px-4 py-2.5 text-sm font-semibold text-[#faf9f6] transition enabled:hover:bg-[#133c2c] disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-4 py-2.5 text-sm font-semibold text-[#faf8f3] transition enabled:hover:bg-[#c8a45d] enabled:hover:text-[#121312] disabled:opacity-40"
         >
           <span>Next Stage</span>
           <ArrowRight className="h-4 w-4" />

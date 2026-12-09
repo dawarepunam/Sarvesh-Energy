@@ -164,27 +164,27 @@ export function GrowthHighlights({
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
-        <h2 className="font-display text-3xl font-bold text-[#0f1412]">
+        <h2 className="font-display text-3xl font-semibold text-[#121312]">
           {title || "Strategic Growth Pillars"}
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="rounded-xl border border-[#e2ded3] bg-[#f2f0ea] p-6"
+              className="rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-6 transition hover:border-[#c8a45d]"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0c291e] text-[#e1ba68]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
                 <DynamicIcon name={item.iconName} className="h-5 w-5" />
               </div>
               {item.metric ? (
-                <p className="mt-4 font-mono text-2xl font-bold text-[#0c291e]">
+                <p className="mt-4 font-mono text-2xl font-bold text-[#121312]">
                   {item.metric}
                 </p>
               ) : null}
-              <h3 className="mt-2 font-display text-lg font-semibold text-[#0f1412]">
+              <h3 className="mt-2 font-display text-xl font-semibold text-[#121312]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-sm text-[#33403a]">{item.description}</p>
+              <p className="mt-2 text-sm text-[#464844]">{item.description}</p>
             </div>
           ))}
         </div>
@@ -199,17 +199,17 @@ export function FutureGrowthCTA({ data }: { data?: CallToActionData | null }) {
   return (
     <section className="pb-16">
       <div className={styles.inner}>
-        <div className="rounded-2xl bg-[#0c291e] p-8 text-[#faf9f6] sm:p-12">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">{data.title}</h2>
+        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+          <h2 className="font-display text-3xl font-semibold sm:text-4xl">{data.title}</h2>
           {data.description ? (
-            <p className="mt-3 max-w-2xl text-sm text-[#faf9f6]/80 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
               {data.description}
             </p>
           ) : null}
           <div className="mt-6">
             <Link
               href={data.primaryButton?.href || "/contact#enquiry-form"}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-6 py-3 text-sm font-semibold text-[#061610]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
             >
               <span>{data.primaryButton?.label || "Enquire Now"}</span>
               <ArrowRight className="h-4 w-4" />

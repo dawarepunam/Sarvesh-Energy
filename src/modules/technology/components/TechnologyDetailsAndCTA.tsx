@@ -136,26 +136,26 @@ export function TechnologyCTA({ title }: { title?: string }) {
   return (
     <section className="py-14">
       <div className={styles.inner}>
-        <div className="rounded-2xl bg-[#0c291e] p-8 text-[#faf9f6] sm:p-12">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+          <h2 className="font-display text-3xl font-semibold sm:text-4xl">
             {title
               ? `Discuss ${title} Engineering`
               : "Discuss Technical Specifications with Our Engineering Team"}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm text-[#faf9f6]/80 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
             Connect with Sarvesh Energy for engineering evaluations, plant design, or grid integration inquiries.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href="/contact?category=Technology%20%26%20Engineering#enquiry-form"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-6 py-3 text-sm font-semibold text-[#061610] transition hover:bg-[#e1ba68]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
             >
               <span>Enquire Now</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/technology"
-              className="inline-flex items-center rounded-lg border border-white/25 px-6 py-3 text-sm font-semibold text-[#faf9f6]"
+              className="inline-flex items-center rounded-md border border-[#faf8f3]/30 px-6 py-3 text-sm font-semibold text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
             >
               All Technologies
             </Link>
