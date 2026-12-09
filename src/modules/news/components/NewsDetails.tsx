@@ -12,7 +12,7 @@ export function NewsDetails({ article }: { article: NewsItem }) {
     <article className="py-12">
       <div className="mx-auto max-w-4xl px-5">
         <div className="flex flex-wrap items-center gap-4 text-xs font-medium text-[#5c6b64]">
-          <span className="rounded bg-[#0c291e] px-2.5 py-1 font-semibold text-[#e1ba68]">
+          <span className="rounded bg-[#0c291e] px-2.5 py-1 font-semibold text-[#a5d66b]">
             {article.category}
           </span>
           <span className="inline-flex items-center gap-1.5">

@@ -41,7 +41,7 @@ export function StrapiImage({
           <g stroke="#0c291e" strokeOpacity="0.16" strokeWidth="1" fill="none">
             <path d="M0 360 L800 220" />
             <path d="M0 420 L800 280" />
-            <circle cx="620" cy="140" r="88" stroke="#c89738" strokeOpacity="0.4" />
+            <circle cx="620" cy="140" r="88" stroke="#8bc34a" strokeOpacity="0.4" />
             <circle cx="620" cy="140" r="142" strokeOpacity="0.12" />
           </g>
         </svg>

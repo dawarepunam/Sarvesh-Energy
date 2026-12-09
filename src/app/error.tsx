@@ -11,7 +11,7 @@ export default function GlobalError({
 }) {
   return (
     <section className="mx-auto flex min-h-[55vh] max-w-[1280px] flex-col items-center justify-center px-5 py-20 text-center">
-      <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#c89738] uppercase">
+      <p className="font-mono text-xs font-semibold tracking-[0.2em] text-[#8bc34a] uppercase">
         Service Notice
       </p>
       <h1 className="mt-3 font-display text-2xl font-bold text-[#0f1412] md:text-4xl">

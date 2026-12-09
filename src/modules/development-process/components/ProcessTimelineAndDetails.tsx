@@ -28,7 +28,7 @@ export function ProcessStage({
     >
       <p
         className={`font-mono text-xs font-semibold uppercase ${
-          isActive ? "text-[#e1ba68]" : "text-[#277957]"
+          isActive ? "text-[#a5d66b]" : "text-[#277957]"
         }`}
       >
         Stage 0{stage.stageNumber}

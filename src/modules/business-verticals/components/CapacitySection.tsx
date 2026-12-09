@@ -69,7 +69,7 @@ export function CapacitySection({
                     <p className="mt-1.5 text-sm text-[#faf9f6]/75">{metric.caption}</p>
                   ) : null}
                   {metric.verificationNote ? (
-                    <p className="mt-3 border-t border-white/10 pt-2 text-xs text-[#e1ba68]/85">
+                    <p className="mt-3 border-t border-white/10 pt-2 text-xs text-[#a5d66b]/85">
                       {metric.verificationNote}
                     </p>
                   ) : null}

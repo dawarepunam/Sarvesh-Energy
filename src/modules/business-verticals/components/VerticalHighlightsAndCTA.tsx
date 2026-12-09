@@ -66,7 +66,7 @@ export function VerticalCTA({ data }: { data?: CallToActionData | null }) {
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href={data.primaryButton?.href || "/contact#enquiry-form"}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-6 py-3 text-sm font-semibold text-[#061610]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#061610]"
             >
               <span>{data.primaryButton?.label || "Enquire Now"}</span>
               <ArrowRight className="h-4 w-4" />

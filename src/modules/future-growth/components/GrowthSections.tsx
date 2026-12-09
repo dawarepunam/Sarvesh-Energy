@@ -54,7 +54,7 @@ export function ExpansionPlans({
                       className={`rounded px-2.5 py-0.5 text-xs font-semibold ${
                         plan.planStatus === "Approved" || plan.planStatus === "In Progress"
                           ? "bg-[#277957] text-[#faf9f6]"
-                          : "bg-[#0c291e] text-[#e1ba68]"
+                          : "bg-[#0c291e] text-[#a5d66b]"
                       }`}
                     >
                       {plan.planStatus}

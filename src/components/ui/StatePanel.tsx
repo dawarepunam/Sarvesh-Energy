@@ -23,7 +23,7 @@ export function StatePanel({
       role={isError ? "alert" : "status"}
       className="mx-auto max-w-2xl rounded-xl border border-[#e2ded3] bg-[#f2f0ea] px-6 py-10 text-center"
     >
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#0c291e] text-[#e1ba68]">
+      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-[#0c291e] text-[#a5d66b]">
         {isError ? <AlertTriangle className="h-5 w-5" /> : <Inbox className="h-5 w-5" />}
       </div>
       <h2 className="text-xl font-semibold text-[#0f1412]">{title}</h2>

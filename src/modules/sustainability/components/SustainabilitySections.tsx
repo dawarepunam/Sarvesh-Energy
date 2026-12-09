@@ -57,7 +57,7 @@ export function EnvironmentalInitiatives({
                       <span />
                     )}
                     {item.verificationStatus ? (
-                      <span className="rounded bg-[#0c291e] px-2 py-0.5 font-medium text-[#e1ba68]">
+                      <span className="rounded bg-[#0c291e] px-2 py-0.5 font-medium text-[#a5d66b]">
                         {item.verificationStatus}
                       </span>
                     ) : null}

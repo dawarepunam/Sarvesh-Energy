@@ -48,12 +48,12 @@ export function NavDropdown({ label, href, isActive, items }: NavDropdownProps) 
     >
       <div
         className={`flex items-center rounded-[7px] transition ${
-          isActive ? "bg-[#e1ba68]/12 text-[#e1ba68]" : "hover:bg-white/8"
+          isActive ? "bg-[#a5d66b]/12 text-[#a5d66b]" : "hover:bg-white/8"
         }`}
       >
         <Link
           href={href}
-          className={`${styles.navLink} !bg-transparent !pr-1 ${isActive ? "!text-[#e1ba68]" : ""}`}
+          className={`${styles.navLink} !bg-transparent !pr-1 ${isActive ? "!text-[#a5d66b]" : ""}`}
         >
           <span>{label}</span>
         </Link>
@@ -62,7 +62,7 @@ export function NavDropdown({ label, href, isActive, items }: NavDropdownProps) 
           aria-expanded={open}
           aria-label={`Toggle ${label} menu`}
           onClick={() => setOpen((prev) => !prev)}
-          className="mr-1 rounded p-0.5 text-[#faf9f6]/80 transition hover:text-[#e1ba68]"
+          className="mr-1 rounded p-0.5 text-[#faf9f6]/80 transition hover:text-[#a5d66b]"
         >
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}

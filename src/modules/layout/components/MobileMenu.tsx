@@ -66,7 +66,7 @@ export function MobileMenu({
                         href={item.href}
                         onClick={onClose}
                         className={`flex-1 py-2.5 text-base font-medium ${
-                          isActive ? "text-[#e1ba68]" : "text-[#faf9f6]"
+                          isActive ? "text-[#a5d66b]" : "text-[#faf9f6]"
                         }`}
                       >
                         {item.label}
@@ -91,13 +91,13 @@ export function MobileMenu({
                     </div>
 
                     {hasSub && isExpanded ? (
-                      <div className="mb-2 ml-3 space-y-1 border-l border-[#e1ba68]/40 pl-3">
+                      <div className="mb-2 ml-3 space-y-1 border-l border-[#a5d66b]/40 pl-3">
                         {item.subItems!.map((sub) => (
                           <Link
                             key={`${sub.href}-${sub.label}`}
                             href={sub.href}
                             onClick={onClose}
-                            className="block py-2 text-sm text-[#faf9f6]/80 hover:text-[#e1ba68]"
+                            className="block py-2 text-sm text-[#faf9f6]/80 hover:text-[#a5d66b]"
                           >
                             {sub.label}
                           </Link>
@@ -112,14 +112,14 @@ export function MobileMenu({
                 <Link
                   href="/careers"
                   onClick={onClose}
-                  className="block py-2 text-sm font-medium text-[#faf9f6]/80 hover:text-[#e1ba68]"
+                  className="block py-2 text-sm font-medium text-[#faf9f6]/80 hover:text-[#a5d66b]"
                 >
                   Careers
                 </Link>
                 <Link
                   href="/news"
                   onClick={onClose}
-                  className="block py-2 text-sm font-medium text-[#faf9f6]/80 hover:text-[#e1ba68]"
+                  className="block py-2 text-sm font-medium text-[#faf9f6]/80 hover:text-[#a5d66b]"
                 >
                   News &amp; Updates
                 </Link>
@@ -130,7 +130,7 @@ export function MobileMenu({
               <Link
                 href={primaryCta.href}
                 onClick={onClose}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#c89738] px-5 py-3.5 text-sm font-semibold text-[#061610]"
+                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#8bc34a] px-5 py-3.5 text-sm font-semibold text-[#061610]"
               >
                 <span>{primaryCta.label}</span>
                 <ArrowRight className="h-4 w-4" />

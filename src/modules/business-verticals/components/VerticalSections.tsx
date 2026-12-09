@@ -34,7 +34,7 @@ function VerticalSectionLayout({
                 </p>
               ) : null}
               {section.capacityStatus ? (
-                <span className="rounded-md bg-[#0c291e] px-2.5 py-0.5 text-xs font-semibold text-[#e1ba68]">
+                <span className="rounded-md bg-[#0c291e] px-2.5 py-0.5 text-xs font-semibold text-[#a5d66b]">
                   {section.capacityStatus}
                 </span>
               ) : null}

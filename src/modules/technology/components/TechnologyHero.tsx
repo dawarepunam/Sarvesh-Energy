@@ -14,7 +14,7 @@ export function TechnologyHero({
     <section className={styles.hero}>
       <div className={styles.inner}>
         <Breadcrumbs items={breadcrumbs} light />
-        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#a5d66b] uppercase">
           Engineering &amp; Innovation
         </p>
         <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold text-[#faf9f6] sm:text-5xl">

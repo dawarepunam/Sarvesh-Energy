@@ -29,7 +29,7 @@ export function TechnologyDetails({ item }: { item: TechnologyItem }) {
                 <span className="text-xs font-semibold tracking-wide text-[#277957] uppercase">
                   {item.category}
                 </span>
-                <span className="rounded-md bg-[#0c291e] px-2.5 py-0.5 text-xs font-semibold text-[#e1ba68]">
+                <span className="rounded-md bg-[#0c291e] px-2.5 py-0.5 text-xs font-semibold text-[#a5d66b]">
                   {item.deploymentStatus}
                 </span>
               </div>

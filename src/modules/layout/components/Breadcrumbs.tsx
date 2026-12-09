@@ -23,7 +23,7 @@ export function Breadcrumbs({
         <li>
           <Link
             href="/"
-            className={light ? "hover:text-[#e1ba68]" : "hover:text-[#0c291e]"}
+            className={light ? "hover:text-[#a5d66b]" : "hover:text-[#0c291e]"}
           >
             Home
           </Link>
@@ -34,12 +34,12 @@ export function Breadcrumbs({
             {item.href ? (
               <Link
                 href={item.href}
-                className={light ? "hover:text-[#e1ba68]" : "hover:text-[#0c291e]"}
+                className={light ? "hover:text-[#a5d66b]" : "hover:text-[#0c291e]"}
               >
                 {item.label}
               </Link>
             ) : (
-              <span className={light ? "text-[#e1ba68]" : "text-[#0f1412]"}>
+              <span className={light ? "text-[#a5d66b]" : "text-[#0f1412]"}>
                 {item.label}
               </span>
             )}

@@ -41,7 +41,7 @@ export function VerticalHero({
       <div className={styles.inner}>
         <Breadcrumbs items={breadcrumbs} light />
         {hero.eyebrow ? (
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#a5d66b] uppercase">
             {hero.eyebrow}
           </p>
         ) : null}
@@ -61,8 +61,8 @@ export function VerticalHero({
                 href={tab.href}
                 className={`rounded-lg px-4 py-2 text-xs font-semibold tracking-wide transition ${
                   isCurrent
-                    ? "bg-[#c89738] text-[#061610]"
-                    : "border border-white/20 bg-white/5 text-[#faf9f6] hover:border-[#e1ba68]"
+                    ? "bg-[#8bc34a] text-[#061610]"
+                    : "border border-white/20 bg-white/5 text-[#faf9f6] hover:border-[#a5d66b]"
                 }`}
               >
                 {tab.label}

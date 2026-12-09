@@ -29,7 +29,7 @@ export function ProcessHero({
         <div className={styles.inner}>
           <Breadcrumbs items={[{ label: "Development Process" }]} light />
           {hero.eyebrow ? (
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#a5d66b] uppercase">
               {hero.eyebrow}
             </p>
           ) : null}
