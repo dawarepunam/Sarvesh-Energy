@@ -56,7 +56,7 @@ export function BusinessVerticalsShowcase({
 
           <Link
             href={showcase?.cta?.href || "/business-verticals"}
-            className="inline-flex items-center gap-2 self-start rounded-md border border-[#c8a45d]/50 px-5 py-3 text-sm font-semibold text-[#e2c88c] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+            className="inline-flex items-center gap-2 self-start rounded-md border border-[#8bc34a]/50 px-5 py-3 text-sm font-semibold text-[#a5d66b] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
           >
             <span>{showcase?.cta?.label || "All Verticals Overview"}</span>
             <ArrowRight className="h-4 w-4" />
@@ -81,13 +81,13 @@ export function BusinessVerticalsShowcase({
           </Reveal>
 
           <Reveal delay={0.08} className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
               Vertical 01 · Wind Generation
             </p>
-            <h3 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+            <h3 className="mt-2 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl">
               {windCard?.title || "Wind Energy"}
             </h3>
-            <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/78">
+            <p className="mt-4 text-base leading-relaxed text-[#f9faf8]/80">
               {windCard?.description ||
                 "Participation in wind energy generation, modern turbine technologies, grid connectivity, operational performance monitoring and asset management."}
             </p>
@@ -96,9 +96,9 @@ export function BusinessVerticalsShowcase({
               {WIND_CAPABILITIES.map((cap) => (
                 <li
                   key={cap}
-                  className="flex items-start gap-2.5 text-sm text-[#faf8f3]/82"
+                  className="flex items-start gap-2.5 text-sm text-[#f9faf8]/85"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45d]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8bc34a]" />
                   <span>{cap}</span>
                 </li>
               ))}
@@ -107,7 +107,7 @@ export function BusinessVerticalsShowcase({
             <div className="mt-8">
               <Link
                 href="/business-verticals/wind-energy"
-                className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
               >
                 <span>Explore Wind Energy</span>
                 <ArrowRight className="h-4 w-4" />
@@ -119,13 +119,13 @@ export function BusinessVerticalsShowcase({
         {/* Vertical 2: Solar Energy */}
         <div className="mt-16 grid items-center gap-10 border-t border-[#faf8f3]/12 pt-16 lg:grid-cols-12">
           <Reveal className="order-2 lg:order-1 lg:col-span-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
               Vertical 02 · Utility Solar PV
             </p>
-            <h3 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+            <h3 className="mt-2 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl">
               {solarCard?.title || "Solar Energy"}
             </h3>
-            <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/78">
+            <p className="mt-4 text-base leading-relaxed text-[#f9faf8]/80">
               {solarCard?.description ||
                 "Developing utility-scale ground-mounted solar photovoltaic infrastructure anchored by disciplined site planning, technology selection and reliable grid tie-in."}
             </p>
@@ -134,9 +134,9 @@ export function BusinessVerticalsShowcase({
               {SOLAR_CAPABILITIES.map((cap) => (
                 <li
                   key={cap}
-                  className="flex items-start gap-2.5 text-sm text-[#faf8f3]/82"
+                  className="flex items-start gap-2.5 text-sm text-[#f9faf8]/85"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45d]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#8bc34a]" />
                   <span>{cap}</span>
                 </li>
               ))}
@@ -145,7 +145,7 @@ export function BusinessVerticalsShowcase({
             <div className="mt-8">
               <Link
                 href="/business-verticals/solar-energy"
-                className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
               >
                 <span>Explore Solar Energy</span>
                 <ArrowRight className="h-4 w-4" />

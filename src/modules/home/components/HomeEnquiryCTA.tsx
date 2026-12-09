@@ -15,7 +15,7 @@ export function HomeEnquiryCTA({ data }: { data?: CallToActionData | null }) {
     <section className={styles.sectionDark}>
       <div className={styles.sectionInner}>
         <Reveal>
-          <div className="relative overflow-hidden rounded-xl border border-[#c8a45d]/25 bg-[#1b1d1b] p-8 sm:p-12 lg:p-16">
+          <div className="relative overflow-hidden rounded-xl border border-[#8bc34a]/30 bg-[#0d3b26] p-8 sm:p-12 lg:p-16">
             {data.backgroundImage ? (
               <div className="pointer-events-none absolute inset-0 opacity-20">
                 <StrapiImage
@@ -31,25 +31,25 @@ export function HomeEnquiryCTA({ data }: { data?: CallToActionData | null }) {
 
             <div className="relative z-10 max-w-2xl">
               {data.eyebrow ? <p className={styles.eyebrowLight}>{data.eyebrow}</p> : null}
-              <h2 className="mt-3 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl lg:text-5xl">
+              <h2 className="mt-3 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl lg:text-5xl">
                 Let&apos;s Build a Sustainable Energy Future Together
               </h2>
               {data.description ? (
-                <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/80">
+                <p className="mt-4 text-base leading-relaxed text-[#f9faf8]/80">
                   {data.description}
                 </p>
               ) : null}
               <div className="mt-8 flex flex-wrap gap-4">
                 <Link
                   href={primaryHref}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3.5 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3.5 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
                 >
                   <span>{primaryLabel}</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href={data.secondaryButton?.href || "/contact"}
-                  className="inline-flex items-center rounded-md border border-[#faf8f3]/30 px-6 py-3.5 text-sm font-semibold text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+                  className="inline-flex items-center rounded-md border border-[#f9faf8]/30 px-6 py-3.5 text-sm font-semibold text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
                 >
                   {data.secondaryButton?.label || "Contact Our Team"}
                 </Link>

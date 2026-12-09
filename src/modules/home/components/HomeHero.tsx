@@ -123,9 +123,9 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
               exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#c8a45d]/40 bg-[#121312]/70 px-4 py-1.5 backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#c8a45d]" aria-hidden="true" />
-                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#e2c88c] uppercase">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-[#8bc34a]/45 bg-[#08291a]/75 px-4 py-1.5 backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#8bc34a]" aria-hidden="true" />
+                <span className="font-mono text-[11px] font-semibold tracking-[0.16em] text-[#a5d66b] uppercase">
                   {current.eyebrow}
                 </span>
               </div>
@@ -143,14 +143,14 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href={primaryHref}
-              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3.5 text-sm font-semibold text-[#121312] shadow-lg transition hover:bg-[#e2c88c]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3.5 text-sm font-semibold text-[#08291a] shadow-lg transition hover:bg-[#a5d66b]"
             >
               <span>{primaryLabel}</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href={secondaryHref}
-              className="inline-flex items-center gap-2 rounded-md border border-[#faf8f3]/35 bg-[#121312]/40 px-6 py-3.5 text-sm font-semibold text-[#faf8f3] backdrop-blur-xs transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+              className="inline-flex items-center gap-2 rounded-md border border-[#f9faf8]/35 bg-[#08291a]/45 px-6 py-3.5 text-sm font-semibold text-[#f9faf8] backdrop-blur-xs transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
             >
               <span>{secondaryLabel}</span>
             </Link>
@@ -170,8 +170,8 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
                 onClick={() => setActiveIndex(idx)}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   idx === activeIndex
-                    ? "w-10 bg-[#c8a45d]"
-                    : "w-4 bg-[#faf8f3]/35 hover:bg-[#faf8f3]/65"
+                    ? "w-10 bg-[#8bc34a]"
+                    : "w-4 bg-[#f9faf8]/35 hover:bg-[#f9faf8]/65"
                 }`}
               />
             ))}
@@ -210,13 +210,13 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
 
         {/* Verified Foundation Strip */}
         {hero.heroStats && hero.heroStats.length > 0 ? (
-          <div className="mt-8 grid gap-5 rounded-xl border border-[#c8a45d]/25 bg-[#121312]/80 p-5 backdrop-blur-md sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
+          <div className="mt-8 grid gap-5 rounded-xl border border-[#8bc34a]/30 bg-[#08291a]/82 p-5 backdrop-blur-md sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
             {hero.heroStats.map((stat, idx) => (
               <div
                 key={`${stat.label}-${idx}`}
-                className="border-[#faf8f3]/12 lg:border-r lg:pr-4 lg:last:border-r-0"
+                className="border-[#f9faf8]/12 lg:border-r lg:pr-4 lg:last:border-r-0"
               >
-                <div className="font-mono text-xl font-bold text-[#c8a45d] sm:text-2xl">
+                <div className="font-mono text-xl font-bold text-[#8bc34a] sm:text-2xl">
                   {stat.value}
                   {stat.unit ? (
                     <span className="ml-1 text-sm font-medium text-[#faf8f3]/80">
