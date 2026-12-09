@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, FileUp, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2, FileUp, Loader2, Mail } from "lucide-react";
 import {
   validateJobApplicationForm,
   type JobApplicationFormInput,
@@ -23,22 +23,22 @@ export function ApplicationSuccess({
   return (
     <div
       role="status"
-      className="rounded-2xl border border-[#277957]/35 bg-[#f2f0ea] p-8 text-center"
+      className="rounded-xl border border-[#c8a45d]/45 bg-[#f2ede4] p-8 text-center"
     >
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0c291e] text-[#e1ba68]">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#121312] text-[#c8a45d]">
         <CheckCircle2 className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 font-display text-2xl font-bold text-[#0f1412]">
+      <h3 className="mt-4 font-display text-2xl font-semibold text-[#121312]">
         Application Received
       </h3>
-      <p className="mt-2 text-sm text-[#33403a]">
+      <p className="mt-2 text-sm text-[#464844]">
         Thank you, {applicantName}. Your resume and application have been securely stored for recruitment review.
       </p>
-      <p className="mt-3 font-mono text-xs text-[#277957]">Reference ID: {referenceId}</p>
+      <p className="mt-3 font-mono text-xs text-[#9a7b3e]">Reference ID: {referenceId}</p>
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 rounded-lg bg-[#0c291e] px-5 py-2.5 text-sm font-semibold text-[#faf9f6]"
+        className="mt-6 rounded-md bg-[#121312] px-5 py-2.5 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
       >
         Submit Another Application
       </button>
@@ -66,12 +66,31 @@ export function ApplicationForm({
     Partial<Record<keyof JobApplicationFormInput, string>>
   >({});
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const buildMailtoHref = () => {
+    const jobTitle =
+      jobs.find((j) => j.documentId === values.jobDocumentId)?.title ||
+      "Career Application";
+    const bodyText = [
+      `Role: ${jobTitle}`,
+      `Name: ${values.fullName}`,
+      `Email: ${values.email}`,
+      `Phone: ${values.phone}`,
+      "",
+      values.coverLetter || "Please find my resume attached.",
+    ].join("\n");
+    return `mailto:contact@sarveshenergy.in?subject=${encodeURIComponent(
+      `Application: ${jobTitle}`
+    )}&body=${encodeURIComponent(bodyText)}`;
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
+    setFallbackMailto(null);
 
     const errors = validateJobApplicationForm(values);
     if (Object.keys(errors).length > 0) {
@@ -100,6 +119,9 @@ export function ApplicationForm({
         if (serverFieldErrors) {
           setFieldErrors(serverFieldErrors);
         }
+        if (result.status === 503) {
+          setFallbackMailto(buildMailtoHref());
+        }
         setSubmitError(
           result.body?.error?.message ||
             "Could not submit your application. Please verify your details and resume."
@@ -109,7 +131,10 @@ export function ApplicationForm({
 
       setSubmittedRef(result.body?.data?.documentId || "RECEIVED");
     } catch {
-      setSubmitError("Network error while uploading application. Please try again.");
+      setFallbackMailto(buildMailtoHref());
+      setSubmitError(
+        "Unable to reach the application service right now. Please send your CV directly via email below."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -138,23 +163,36 @@ export function ApplicationForm({
   return (
     <div
       id="apply-form"
-      className="rounded-2xl border border-[#e2ded3] bg-[#faf9f6] p-6 sm:p-8"
+      className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6 shadow-sm sm:p-8"
     >
-      <h2 className="font-display text-2xl font-bold text-[#0f1412]">
+      <h2 className="font-display text-2xl font-semibold text-[#121312]">
         Apply for This Role
       </h2>
-      <p className="mt-1.5 text-xs text-[#5c6b64]">
-        Resumes are stored in access-controlled private storage and are never publicly accessible.
+      <p className="mt-1.5 text-xs text-[#6b6d69]">
+        All applications are validated prior to submission.
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
         {submitError ? (
           <div
             role="alert"
-            className="flex items-start gap-2.5 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
+            className="rounded-lg border border-[#c8a45d]/55 bg-[#f2ede4] p-4 text-sm text-[#121312]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-            <span>{submitError}</span>
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b3e]" />
+              <span>{submitError}</span>
+            </div>
+            {fallbackMailto ? (
+              <div className="mt-3 pl-6">
+                <a
+                  href={fallbackMailto}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-4 py-2 text-xs font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>Open Pre-Filled Email</span>
+                </a>
+              </div>
+            ) : null}
           </div>
         ) : null}
 
@@ -299,7 +337,7 @@ export function ApplicationForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#0c291e] px-6 py-3.5 text-sm font-semibold text-[#faf9f6] transition hover:bg-[#133c2c] disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#121312] px-6 py-3.5 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312] disabled:opacity-60"
         >
           {submitting ? (
             <>

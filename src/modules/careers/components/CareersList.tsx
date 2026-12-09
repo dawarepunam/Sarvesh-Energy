@@ -174,17 +174,34 @@ export function JobListing({
             ))}
           </div>
         ) : (
-          <StatePanel
-            variant="empty"
-            title="No Open Positions Currently Listed"
-            description={
-              jobs.length === 0
-                ? "Published job openings in Strapi will appear here automatically."
-                : "No openings match the selected filters."
-            }
-            actionLabel="Contact HR Team"
-            actionHref="/contact"
-          />
+          <div className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-8 text-center sm:p-12">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
+              Talent &amp; Recruitment
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312]">
+              No Current Active Openings
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#464844]">
+              {jobs.length === 0
+                ? "Sarvesh Energy Private Ltd. currently has no open job requisitions published. Professionals across renewable energy engineering, project development, and operations may share their profile for future opportunities."
+                : "No openings match the selected filters."}
+            </p>
+            <div className="mt-7 flex flex-wrap justify-center gap-4">
+              <a
+                href="mailto:contact@sarveshenergy.in?subject=Career%20Expression%20of%20Interest"
+                className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+              >
+                <span>Share Profile via Email</span>
+                <ArrowRight className="h-4 w-4" />
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center rounded-md border border-[#e4dec9] bg-[#faf8f3] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+              >
+                Corporate Contact
+              </Link>
+            </div>
+          </div>
         )}
       </div>
     </section>

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import {
   BackToTop,
@@ -18,9 +18,10 @@ const inter = Inter({
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
   display: "swap",
 });
 
@@ -69,15 +70,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${inter.variable} ${cormorant.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#faf9f6] text-[#0f1412]">
+      <body className="flex min-h-full flex-col bg-[#faf8f3] text-[#121312]">
         <Suspense
           fallback={
-            <>
-              <header className="fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] border-b border-[#e1ba68]/15 bg-[#061610]" />
-              <div className="h-[var(--header-height)] shrink-0" aria-hidden="true" />
-            </>
+            <header className="fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] border-b border-[#c8a45d]/15 bg-[#121312]/90" />
           }
         >
           <PublicHeaderSlot>
@@ -85,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </PublicHeaderSlot>
         </Suspense>
         <main className="flex-1">{children}</main>
-        <Suspense fallback={<footer className="h-48 bg-[#061610]" />}>
+        <Suspense fallback={<footer className="h-48 bg-[#121312]" />}>
           <PublicFooterSlot>
             <GlobalFooter />
             <BackToTop />

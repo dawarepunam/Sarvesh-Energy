@@ -124,17 +124,20 @@ export function Footer({ settings }: { settings: GlobalSettingsData | null }) {
         <div className={styles.bottomBar}>
           <span>
             {settings?.copyrightText ||
-              `© ${siteName}. Managed in Strapi Global Settings.`}
+              `© ${siteName}. All rights reserved.`}
           </span>
           <div className="flex flex-wrap gap-5">
+            <Link href="/privacy-policy" className={styles.footerLink}>
+              Privacy Policy
+            </Link>
+            <Link href="/terms-and-conditions" className={styles.footerLink}>
+              Terms &amp; Conditions
+            </Link>
             <Link href="/contact" className={styles.footerLink}>
               Contact Us
             </Link>
             <Link href="/careers" className={styles.footerLink}>
               Careers
-            </Link>
-            <Link href="/news" className={styles.footerLink}>
-              News
             </Link>
           </div>
         </div>

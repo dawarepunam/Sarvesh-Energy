@@ -1,6 +1,7 @@
 .hero {
-  background: linear-gradient(135deg, #061610 0%, #0c291e 60%, #133c2c 100%);
-  color: #faf9f6;
+  background: radial-gradient(circle at 85% 20%, rgba(200, 164, 93, 0.1), transparent 45%),
+    linear-gradient(135deg, #121312 0%, #1b1d1b 100%);
+  color: #faf8f3;
   padding: 4.5rem 0 3.5rem;
 }
 
@@ -11,31 +12,32 @@
 }
 
 .card {
-  border-radius: 14px;
-  border: 1px solid #e2ded3;
-  background-color: #faf9f6;
+  border-radius: 12px;
+  border: 1px solid #e4dec9;
+  background-color: #ffffff;
   padding: 1.5rem;
+  box-shadow: 0 8px 24px -16px rgba(18, 19, 18, 0.1);
   transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .card:hover {
-  transform: translateY(-2px);
-  border-color: #277957;
-  box-shadow: 0 16px 28px -20px rgba(12, 41, 30, 0.3);
+  transform: translateY(-3px);
+  border-color: #c8a45d;
+  box-shadow: 0 18px 32px -18px rgba(18, 19, 18, 0.16);
 }
 
 .input {
   width: 100%;
   border-radius: 8px;
-  border: 1px solid #d5d0c4;
-  background-color: #faf9f6;
+  border: 1px solid #dcd4be;
+  background-color: #faf8f3;
   padding: 0.68rem 0.85rem;
   font-size: 0.92rem;
-  color: #0f1412;
+  color: #121312;
 }
 
 .input:focus {
-  border-color: #0c291e;
+  border-color: #c8a45d;
   outline: none;
-  box-shadow: 0 0 0 3px rgba(39, 121, 87, 0.14);
+  box-shadow: 0 0 0 3px rgba(200, 164, 93, 0.16);
 }

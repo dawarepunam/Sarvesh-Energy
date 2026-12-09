@@ -28,14 +28,14 @@ export function ContactHero({ hero }: { hero?: HeroSectionData | null }) {
       <div className={styles.inner}>
         <Breadcrumbs items={[{ label: "Contact" }]} light />
         {hero?.eyebrow ? (
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
             {hero.eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-3 max-w-3xl font-display text-3xl font-bold text-[#faf9f6] sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-semibold text-[#faf8f3] sm:text-5xl">
           {heading}
         </h1>
-        <p className="mt-4 max-w-2xl text-base text-[#faf9f6]/82 sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base text-[#faf8f3]/82 sm:text-lg">
           {subheading}
         </p>
       </div>
@@ -68,14 +68,14 @@ export function ContactInformation({
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#277957] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
           Corporate Channels
         </p>
-        <h2 className="mt-2 font-display text-2xl font-bold text-[#0f1412] sm:text-3xl">
+        <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312] sm:text-4xl">
           {title || "Get in Touch"}
         </h2>
         {description ? (
-          <p className="mt-3 text-base text-[#33403a]">{description}</p>
+          <p className="mt-3 text-base text-[#464844]">{description}</p>
         ) : null}
       </div>
 
@@ -84,35 +84,58 @@ export function ContactInformation({
           {details.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="flex items-start gap-4 rounded-xl border border-[#e2ded3] bg-[#f2f0ea] p-5"
+              className="flex items-start gap-4 rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-5"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0c291e] text-[#e1ba68]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
                 <ChannelIcon type={item.channelType} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#0f1412]">{item.title}</h3>
+                <h3 className="text-sm font-semibold text-[#121312]">{item.title}</h3>
                 {item.href ? (
                   <a
                     href={item.href}
-                    className="mt-1 block text-sm font-medium text-[#277957] hover:underline"
+                    className="mt-1 block text-sm font-medium text-[#9a7b3e] hover:underline"
                   >
                     {item.value}
                   </a>
                 ) : (
-                  <p className="mt-1 text-sm text-[#33403a]">{item.value}</p>
+                  <p className="mt-1 text-sm text-[#464844]">{item.value}</p>
                 )}
                 {item.secondaryValue ? (
-                  <p className="mt-0.5 text-xs text-[#5c6b64]">{item.secondaryValue}</p>
+                  <p className="mt-0.5 text-xs text-[#6b6d69]">{item.secondaryValue}</p>
                 ) : null}
               </div>
             </div>
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-[#e2ded3] bg-[#f2f0ea] p-6 text-sm text-[#33403a]">
-          Corporate office addresses, emails, and phone numbers are managed in Strapi Contact Settings.
+        <div className="rounded-xl border border-[#e4dec9] bg-[#f2ede4] p-6 text-sm text-[#464844]">
+          Corporate office details are currently unavailable.
         </div>
       )}
+
+      {/* Embedded Corporate Office Location Map */}
+      <div className="overflow-hidden rounded-xl border border-[#e4dec9] bg-[#ffffff]">
+        <div className="flex items-center justify-between border-b border-[#e4dec9] bg-[#f2ede4]/60 px-4 py-3">
+          <span className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+            Agarkar Nagar, Pune – 411001
+          </span>
+          <a
+            href="https://www.openstreetmap.org/?mlat=18.5246&mlon=73.8756#map=16/18.5246/73.8756"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs font-semibold text-[#121312] hover:text-[#9a7b3e]"
+          >
+            Open Larger Map
+          </a>
+        </div>
+        <iframe
+          title="Sarvesh Energy Corporate Office Map — Agarkar Nagar, Pune"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=73.8656%2C18.5186%2C73.8856%2C18.5306&layer=mapnik&marker=18.5246%2C73.8756"
+          className="h-56 w-full border-0"
+          loading="lazy"
+        />
+      </div>
     </div>
   );
 }

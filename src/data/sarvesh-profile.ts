@@ -273,46 +273,7 @@ const PROJECTS = [
   },
 ];
 
-const JOBS = [
-  {
-    id: 1,
-    documentId: "job-solar-lead",
-    title: "Solar PV Design & Engineering Lead",
-    slug: "solar-pv-design-engineering-lead",
-    department: "Engineering",
-    location: "Pune, Maharashtra (Hybrid / Site Travel)",
-    employmentType: "Full-Time",
-    experienceLevel: "5+ Years",
-    isOpen: true,
-    summary:
-      "Lead utility-scale solar PV plant layout optimization, yield modeling, string sizing, and electrical engineering reviews.",
-    description:
-      "We are seeking an experienced Solar PV Design Engineer to guide technical evaluation, detailed engineering design, and EPC technical reviews for utility-scale solar and hybrid developments.",
-    responsibilities:
-      "- Perform energy yield simulations and layout optimization\n- Review DC/AC electrical layouts and equipment specifications\n- Coordinate with grid and substation engineering consultants",
-    requirements:
-      "- Bachelor degree in Electrical or Renewable Energy Engineering\n- Proficiency in utility-scale solar engineering standards",
-  },
-  {
-    id: 2,
-    documentId: "job-project-dev",
-    title: "Renewable Project Development Associate",
-    slug: "renewable-project-development-associate",
-    department: "Project Development",
-    location: "Pune, Maharashtra",
-    employmentType: "Full-Time",
-    experienceLevel: "3+ Years",
-    isOpen: true,
-    summary:
-      "Support site feasibility, statutory permitting, grid connectivity applications, and stakeholder coordination across early-stage projects.",
-    description:
-      "Work closely with land, regulatory, and engineering teams to advance renewable energy sites through Assess & Validate and Plan & Authorise milestones.",
-    responsibilities:
-      "- Coordinate land due diligence and site survey schedules\n- Track statutory permits and state nodal agency filings\n- Maintain structured project readiness documentation",
-    requirements:
-      "- Experience in solar or wind project development workflows\n- Strong analytical and stakeholder coordination skills",
-  },
-];
+const JOBS: Array<Record<string, unknown>> = [];
 
 const NEWS = [
   {
@@ -356,6 +317,7 @@ export const STATIC_SINGLE_TYPES: Record<string, unknown> = {
     logo: LOGO_MEDIA,
     logoLight: LOGO_MEDIA,
     navigationItems: [
+      { label: "Home", href: "/" },
       {
         label: "Company",
         href: "/company",
@@ -385,6 +347,7 @@ export const STATIC_SINGLE_TYPES: Record<string, unknown> = {
           { label: "Sustainability", href: "/sustainability", description: "4 core ESG & safety pillars" },
           { label: "Future Growth", href: "/future-growth", description: "150–200 MW expansion outlook" },
           { label: "News & Updates", href: "/news", description: "Corporate announcements" },
+          { label: "Careers", href: "/careers", description: "Opportunities & talent expression" },
         ],
       },
       { label: "Contact", href: "/contact" },

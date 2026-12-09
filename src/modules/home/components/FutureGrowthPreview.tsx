@@ -5,6 +5,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { StrapiImage } from "@/components/ui/StrapiImage";
 import styles from "../styles/Home.module.css";
 
+const FUTURE_PILLARS = [
+  { label: "Solar Energy", status: "150 MW Proposed" },
+  { label: "Wind Energy", status: "Expansion Evaluation" },
+  { label: "Hybrid Renewable Energy", status: "Proposed Concept" },
+  { label: "Energy Storage (BESS)", status: "Future Evaluation" },
+  { label: "Digital Asset Management", status: "SCADA & Telemetry" },
+];
+
 export function FutureGrowthPreview({ data }: { data?: ShowcaseSectionData | null }) {
   if (!data) return null;
 
@@ -16,14 +24,29 @@ export function FutureGrowthPreview({ data }: { data?: ShowcaseSectionData | nul
             {data.eyebrow ? <p className={styles.eyebrow}>{data.eyebrow}</p> : null}
             <h2 className={styles.sectionHeading}>{data.title}</h2>
             {data.description ? (
-              <p className="mt-4 text-base leading-relaxed text-[#33403a]">
+              <p className="mt-4 text-base leading-relaxed text-[#464844]">
                 {data.description}
               </p>
             ) : null}
+
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {FUTURE_PILLARS.map((pillar) => (
+                <div
+                  key={pillar.label}
+                  className="inline-flex items-center gap-2 rounded-md border border-[#e4dec9] bg-[#f2ede4]/80 px-3 py-2 text-xs"
+                >
+                  <span className="font-semibold text-[#121312]">{pillar.label}</span>
+                  <span className="font-mono text-[10px] text-[#9a7b3e] uppercase">
+                    · {pillar.status}
+                  </span>
+                </div>
+              ))}
+            </div>
+
             <div className="mt-7">
               <Link
                 href={data.cta?.href || "/future-growth"}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#0c291e] px-5 py-3 text-sm font-semibold text-[#0c291e] transition hover:bg-[#0c291e] hover:text-[#faf9f6]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#121312] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#121312] hover:text-[#faf8f3]"
               >
                 <span>{data.cta?.label || "Explore Growth Roadmap"}</span>
                 <ArrowRight className="h-4 w-4" />

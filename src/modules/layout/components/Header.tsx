@@ -13,6 +13,7 @@ import { MobileMenu } from "./MobileMenu";
 import styles from "../styles/Header.module.css";
 
 const STRUCTURAL_NAVIGATION: NavigationItem[] = [
+  { label: "Home", href: "/" },
   {
     label: "Company",
     href: "/company",
@@ -42,6 +43,7 @@ const STRUCTURAL_NAVIGATION: NavigationItem[] = [
       { label: "Sustainability", href: "/sustainability" },
       { label: "Future Growth", href: "/future-growth" },
       { label: "News & Updates", href: "/news" },
+      { label: "Careers", href: "/careers" },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -49,7 +51,8 @@ const STRUCTURAL_NAVIGATION: NavigationItem[] = [
 
 export function Header({ settings }: { settings: GlobalSettingsData | null }) {
   const pathname = usePathname();
-  const scrolled = useScrollPosition(20);
+  const scrolled = useScrollPosition(24);
+  const isHome = pathname === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const navItems =
@@ -69,7 +72,15 @@ export function Header({ settings }: { settings: GlobalSettingsData | null }) {
 
   return (
     <>
-      <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
+      <header
+        className={`${styles.header} ${
+          scrolled
+            ? styles.headerScrolled
+            : isHome
+              ? styles.headerTransparent
+              : ""
+        }`}
+      >
         <div className={styles.inner}>
           <Link href="/" className={styles.brand} aria-label={`${siteName} Home`}>
             {logoUrl ? (

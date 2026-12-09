@@ -7,33 +7,33 @@ export function VisionMission({ data }: { data?: VisionMissionData | null }) {
   if (!data) return null;
 
   return (
-    <section id="vision-mission" className="bg-[#061610] py-20 text-[#faf9f6]">
+    <section id="vision-mission" className="bg-[#121312] py-20 text-[#faf8f3]">
       <div className={styles.inner}>
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <div className="grid gap-6 lg:col-span-7">
             <Reveal>
-              <div className="rounded-2xl border border-white/10 bg-[#0c291e]/80 p-8">
-                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+              <div className="rounded-xl border border-[#c8a45d]/25 bg-[#1b1d1b] p-8">
+                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
                   Vision
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-[#faf9f6]">
+                <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3]">
                   {data.visionTitle}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#faf9f6]/82">
+                <p className="mt-3 text-base leading-relaxed text-[#faf8f3]/82">
                   {data.visionStatement}
                 </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <div className="rounded-2xl border border-white/10 bg-[#133c2c]/60 p-8">
-                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+              <div className="rounded-xl border border-[#c8a45d]/25 bg-[#1b1d1b] p-8">
+                <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
                   Mission
                 </p>
-                <h2 className="mt-2 font-display text-2xl font-bold text-[#faf9f6]">
+                <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3]">
                   {data.missionTitle}
                 </h2>
-                <p className="mt-3 text-base leading-relaxed text-[#faf9f6]/82">
+                <p className="mt-3 text-base leading-relaxed text-[#faf8f3]/82">
                   {data.missionStatement}
                 </p>
               </div>

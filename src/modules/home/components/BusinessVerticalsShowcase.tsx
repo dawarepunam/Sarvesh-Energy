@@ -1,34 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Sun, Wind } from "lucide-react";
 import type { ShowcaseSectionData } from "@/types/strapi";
 import type { BusinessHighlightItem } from "../types/home.types";
-import { DynamicIcon } from "@/components/ui/DynamicIcon";
 import { Reveal } from "@/components/ui/Reveal";
-import { StrapiImage } from "@/components/ui/StrapiImage";
 import styles from "../styles/Home.module.css";
 
-const SLIDE_META = [
-  {
-    imageUrl: "/site-media/wind-vertical.jpg",
-    href: "/business-verticals/wind-energy",
-    ctaLabel: "Explore Wind Energy",
-    tag: "01 · Wind Vertical",
-  },
-  {
-    imageUrl: "/site-media/solar-vertical.jpg",
-    href: "/business-verticals/solar-energy",
-    ctaLabel: "Explore Solar Energy",
-    tag: "02 · Solar Vertical",
-  },
-  {
-    imageUrl: "/site-media/storage-tech.jpg",
-    href: "/business-verticals/generation-capacity",
-    ctaLabel: "View Generation Capacity",
-    tag: "03 · Licensed & Expansion",
-  },
+const WIND_CAPABILITIES = [
+  "Wind energy development & resource screening",
+  "Participation in wind power generation",
+  "Modern turbine technologies & rotor sizing",
+  "Substation & regional grid connectivity",
+  "SCADA operational performance monitoring",
+  "Long-term asset management & preventive care",
+];
+
+const SOLAR_CAPABILITIES = [
+  "Utility-scale solar PV development",
+  "High-efficiency N-Type & bifacial PV technology",
+  "Technical solar project planning & land assessment",
+  "Evacuation & energy generation infrastructure",
+  "Structured five-stage project development",
 ];
 
 export function BusinessVerticalsShowcase({
@@ -38,156 +31,143 @@ export function BusinessVerticalsShowcase({
   showcase?: ShowcaseSectionData | null;
   cards?: BusinessHighlightItem[] | null;
 }) {
-  const slides = cards ?? [];
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
+  if (!showcase && (!cards || cards.length === 0)) return null;
 
-  useEffect(() => {
-    if (paused || slides.length <= 1) return;
-    const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % slides.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [paused, slides.length]);
-
-  if (!showcase && slides.length === 0) return null;
-
-  const current = slides[activeIndex] ?? slides[0];
-  const meta = SLIDE_META[activeIndex % SLIDE_META.length];
+  const windCard = cards?.find((c) => c.title.toLowerCase().includes("wind"));
+  const solarCard = cards?.find((c) => c.title.toLowerCase().includes("solar"));
 
   return (
-    <section className={styles.sectionDark}>
+    <section className={styles.sectionDark} aria-label="Business Verticals">
       <div className={styles.sectionInner}>
-        <div className="grid items-end gap-8 lg:grid-cols-12">
-          <Reveal className="lg:col-span-7">
-            {showcase?.eyebrow ? (
-              <p className={styles.eyebrowLight}>{showcase.eyebrow}</p>
-            ) : null}
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#faf9f6] sm:text-4xl">
-              {showcase?.title || "Business Verticals"}
+        <div className="flex flex-col justify-between gap-6 border-b border-[#faf8f3]/12 pb-10 md:flex-row md:items-end">
+          <Reveal className="max-w-2xl">
+            <p className={styles.eyebrowLight}>
+              {showcase?.eyebrow || "02 | Business Verticals"}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl lg:text-5xl">
+              {showcase?.title || "Wind Energy & Solar Energy"}
             </h2>
             {showcase?.description ? (
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#faf9f6]/78">
+              <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/75">
                 {showcase.description}
               </p>
             ) : null}
           </Reveal>
-          <Reveal className="lg:col-span-5 lg:text-right">
-            <Link
-              href={showcase?.cta?.href || "/business-verticals"}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-5 py-3 text-sm font-semibold text-[#061610] transition hover:bg-[#e1ba68]"
-            >
-              <span>{showcase?.cta?.label || "Explore Verticals"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+
+          <Link
+            href={showcase?.cta?.href || "/business-verticals"}
+            className="inline-flex items-center gap-2 self-start rounded-md border border-[#c8a45d]/50 px-5 py-3 text-sm font-semibold text-[#e2c88c] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+          >
+            <span>{showcase?.cta?.label || "All Verticals Overview"}</span>
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+
+        {/* Vertical 1: Wind Energy */}
+        <div className="mt-14 grid items-center gap-10 lg:grid-cols-12">
+          <Reveal className="lg:col-span-6">
+            <div className={styles.mediaFrame}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/wind-vertical.jpg"
+                alt="Sarvesh Energy Wind Energy Turbines"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#c8a45d]/35 bg-[#121312]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#e2c88c] uppercase backdrop-blur-xs">
+                <Wind className="h-3.5 w-3.5" />
+                <span>Wind Energy Vertical</span>
+              </span>
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.08} className="lg:col-span-6">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+              Vertical 01 · Wind Generation
+            </p>
+            <h3 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+              {windCard?.title || "Wind Energy"}
+            </h3>
+            <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/78">
+              {windCard?.description ||
+                "Participation in wind energy generation, modern turbine technologies, grid connectivity, operational performance monitoring and asset management."}
+            </p>
+
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {WIND_CAPABILITIES.map((cap) => (
+                <li
+                  key={cap}
+                  className="flex items-start gap-2.5 text-sm text-[#faf8f3]/82"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45d]" />
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-8">
+              <Link
+                href="/business-verticals/wind-energy"
+                className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+              >
+                <span>Explore Wind Energy</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </Reveal>
         </div>
 
-        {current ? (
-          <div
-            className="mt-10 overflow-hidden rounded-2xl border border-[#e1ba68]/25 bg-[#0c291e]/75 shadow-2xl"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-          >
-            <div className="grid lg:grid-cols-12">
-              <div className="relative min-h-[280px] bg-[#061610] lg:col-span-6 lg:min-h-[380px]">
-                <StrapiImage
-                  media={{
-                    id: activeIndex + 1,
-                    url: meta.imageUrl,
-                    alternativeText: current.title,
-                  }}
-                  fallbackAlt={current.title}
-                  preferredSize="large"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-opacity duration-500"
-                />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#061610]/70 via-transparent to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full border border-[#e1ba68]/40 bg-[#061610]/80 px-3 py-1 font-mono text-[11px] font-semibold tracking-[0.12em] text-[#e1ba68] uppercase backdrop-blur-md">
-                  {meta.tag}
-                </span>
-              </div>
+        {/* Vertical 2: Solar Energy */}
+        <div className="mt-16 grid items-center gap-10 border-t border-[#faf8f3]/12 pt-16 lg:grid-cols-12">
+          <Reveal className="order-2 lg:order-1 lg:col-span-6">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+              Vertical 02 · Utility Solar PV
+            </p>
+            <h3 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+              {solarCard?.title || "Solar Energy"}
+            </h3>
+            <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/78">
+              {solarCard?.description ||
+                "Developing utility-scale ground-mounted solar photovoltaic infrastructure anchored by disciplined site planning, technology selection and reliable grid tie-in."}
+            </p>
 
-              <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-6">
-                <div>
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#c89738]/15 text-[#e1ba68] ring-1 ring-[#e1ba68]/30">
-                      <DynamicIcon name={current.iconName} className="h-5 w-5" />
-                    </div>
-                    {current.metric ? (
-                      <span className="font-mono text-sm font-bold text-[#e1ba68]">
-                        {current.metric}
-                      </span>
-                    ) : null}
-                  </div>
+            <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+              {SOLAR_CAPABILITIES.map((cap) => (
+                <li
+                  key={cap}
+                  className="flex items-start gap-2.5 text-sm text-[#faf8f3]/82"
+                >
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#c8a45d]" />
+                  <span>{cap}</span>
+                </li>
+              ))}
+            </ul>
 
-                  <h3 className="mt-6 font-display text-2xl font-bold text-[#faf9f6] sm:text-3xl">
-                    {current.title}
-                  </h3>
-                  {current.description ? (
-                    <p className="mt-4 text-base leading-relaxed text-[#faf9f6]/80">
-                      {current.description}
-                    </p>
-                  ) : null}
-
-                  <div className="mt-7">
-                    <Link
-                      href={meta.href}
-                      className="inline-flex items-center gap-2 rounded-lg border border-[#e1ba68]/45 bg-[#061610]/60 px-5 py-2.5 text-sm font-semibold text-[#e1ba68] transition hover:bg-[#c89738] hover:text-[#061610]"
-                    >
-                      <span>{meta.ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-
-                {slides.length > 1 ? (
-                  <div className="mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                    <div className="flex items-center gap-2" role="tablist" aria-label="Business verticals">
-                      {slides.map((slide, idx) => (
-                        <button
-                          key={slide.title}
-                          type="button"
-                          role="tab"
-                          aria-selected={idx === activeIndex}
-                          aria-label={`Show ${slide.title}`}
-                          onClick={() => setActiveIndex(idx)}
-                          className={`h-2 rounded-full transition-all ${
-                            idx === activeIndex
-                              ? "w-8 bg-[#e1ba68]"
-                              : "w-2.5 bg-white/30 hover:bg-white/55"
-                          }`}
-                        />
-                      ))}
-                    </div>
-
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setActiveIndex((prev) => (prev - 1 + slides.length) % slides.length)
-                        }
-                        aria-label="Previous vertical"
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#faf9f6] transition hover:border-[#e1ba68] hover:text-[#e1ba68]"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveIndex((prev) => (prev + 1) % slides.length)}
-                        aria-label="Next vertical"
-                        className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/15 bg-white/5 text-[#faf9f6] transition hover:border-[#e1ba68] hover:text-[#e1ba68]"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                ) : null}
-              </div>
+            <div className="mt-8">
+              <Link
+                href="/business-verticals/solar-energy"
+                className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+              >
+                <span>Explore Solar Energy</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
-          </div>
-        ) : null}
+          </Reveal>
+
+          <Reveal delay={0.08} className="order-1 lg:order-2 lg:col-span-6">
+            <div className={styles.mediaFrame}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/images/solar-vertical.jpg"
+                alt="Utility-Scale Solar Energy Infrastructure"
+                className="h-full w-full object-cover"
+              />
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#c8a45d]/35 bg-[#121312]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#e2c88c] uppercase backdrop-blur-xs">
+                <Sun className="h-3.5 w-3.5" />
+                <span>Solar Energy Vertical</span>
+              </span>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

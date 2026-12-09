@@ -26,6 +26,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/contact",
     "/careers",
     "/news",
+    "/privacy-policy",
+    "/terms-and-conditions",
   ];
 
   const [projectsRes, techRes, jobsRes, newsRes] = await Promise.all([

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Send } from "lucide-react";
+import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
 import { validateContactForm, type ContactEnquiryFormInput } from "@/lib/validations";
 import type { ProjectItem } from "@/modules/projects/types/project.types";
 import { submitEnquiry } from "../services/contact-submit";
@@ -30,27 +30,27 @@ export function EnquirySuccess({
   return (
     <div
       role="status"
-      className="rounded-2xl border border-[#277957]/35 bg-[#f2f0ea] p-8 text-center"
+      className="rounded-xl border border-[#c8a45d]/45 bg-[#f2ede4] p-8 text-center"
     >
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#0c291e] text-[#e1ba68]">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#121312] text-[#c8a45d]">
         <CheckCircle2 className="h-6 w-6" />
       </div>
-      <h3 className="mt-4 font-display text-2xl font-bold text-[#0f1412]">
+      <h3 className="mt-4 font-display text-2xl font-semibold text-[#121312]">
         {title || "Enquiry Submitted Successfully"}
       </h3>
-      <p className="mx-auto mt-2 max-w-md text-sm text-[#33403a]">
+      <p className="mx-auto mt-2 max-w-md text-sm text-[#464844]">
         {message ||
           "Thank you for reaching out to Sarvesh Energy. Our team has received your enquiry and will respond shortly."}
       </p>
       {referenceId ? (
-        <p className="mt-3 font-mono text-xs text-[#277957]">
+        <p className="mt-3 font-mono text-xs text-[#9a7b3e]">
           Reference ID: {referenceId}
         </p>
       ) : null}
       <button
         type="button"
         onClick={onReset}
-        className="mt-6 rounded-lg bg-[#0c291e] px-5 py-2.5 text-sm font-semibold text-[#faf9f6] transition hover:bg-[#133c2c]"
+        className="mt-6 rounded-md bg-[#121312] px-5 py-2.5 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
       >
         Send Another Enquiry
       </button>
@@ -114,11 +114,34 @@ export function ContactForm({
   >({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const [fallbackMailto, setFallbackMailto] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const buildMailtoHref = () => {
+    const recipient =
+      values.enquiryCategory === "Project Enquiry"
+        ? "projects@sarveshenergy.in"
+        : "contact@sarveshenergy.in";
+    const subjectLine = `[${values.enquiryCategory}] ${values.subject || "Corporate Enquiry"}`;
+    const bodyText = [
+      `Name: ${values.fullName}`,
+      values.companyName ? `Company: ${values.companyName}` : null,
+      `Email: ${values.email}`,
+      values.phone ? `Phone: ${values.phone}` : null,
+      `Category: ${values.enquiryCategory}`,
+      "",
+      values.message,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    return `mailto:${recipient}?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyText)}`;
+  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
+    setFallbackMailto(null);
 
     const validationErrors = validateContactForm(values);
     if (Object.keys(validationErrors).length > 0) {
@@ -136,6 +159,9 @@ export function ContactForm({
         if (serverFieldErrors) {
           setFieldErrors(serverFieldErrors);
         }
+        if (result.status === 503) {
+          setFallbackMailto(buildMailtoHref());
+        }
         setSubmitError(
           result.body?.error?.message ||
             "Could not submit your enquiry. Please review the form and try again."
@@ -145,7 +171,10 @@ export function ContactForm({
 
       setSubmittedRef(result.body?.data?.documentId || "CONFIRMED");
     } catch {
-      setSubmitError("Network error while submitting your enquiry. Please try again.");
+      setFallbackMailto(buildMailtoHref());
+      setSubmitError(
+        "Unable to reach the enquiry service right now. You can send your validated enquiry directly via email below."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -178,17 +207,45 @@ export function ContactForm({
   return (
     <div
       id="enquiry-form"
-      className="rounded-2xl border border-[#e2ded3] bg-[#faf9f6] p-6 sm:p-8"
+      className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6 shadow-sm sm:p-8"
     >
-      <h2 className="font-display text-2xl font-bold text-[#0f1412]">
+      <h2 className="font-display text-3xl font-semibold text-[#121312]">
         {formTitle || "Submit an Enquiry"}
       </h2>
       {formDescription ? (
-        <p className="mt-2 text-sm text-[#33403a]">{formDescription}</p>
+        <p className="mt-2 text-sm text-[#464844]">{formDescription}</p>
       ) : null}
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-        {submitError ? <EnquiryError message={submitError} /> : null}
+        {submitError ? (
+          <div
+            role="alert"
+            className="rounded-lg border border-[#c8a45d]/55 bg-[#f2ede4] p-4 text-sm text-[#121312]"
+          >
+            <div className="flex items-start gap-2.5">
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b3e]" />
+              <span>{submitError}</span>
+            </div>
+            {fallbackMailto ? (
+              <div className="mt-3 flex flex-wrap gap-3 pl-6">
+                <a
+                  href={fallbackMailto}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-4 py-2 text-xs font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                >
+                  <Mail className="h-3.5 w-3.5" />
+                  <span>Open Pre-Filled Email</span>
+                </a>
+                <a
+                  href="tel:+919552533333"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#e4dec9] bg-[#ffffff] px-4 py-2 text-xs font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+                >
+                  <Phone className="h-3.5 w-3.5 text-[#9a7b3e]" />
+                  <span>Call +91 9552533333</span>
+                </a>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* Honeypot anti-spam field */}
         <div className="hidden" aria-hidden="true">
@@ -373,7 +430,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#0c291e] px-6 py-3.5 text-sm font-semibold text-[#faf9f6] transition hover:bg-[#133c2c] disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-6 py-3.5 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312] disabled:opacity-60"
         >
           {submitting ? (
             <>

@@ -1,16 +1,18 @@
 "use client";
 
 import type { ReactNode } from "react";
-
-/* Admin chrome bypass commented out for Frontend-only mode.
 import { usePathname } from "next/navigation";
-*/
 
 export function PublicHeaderSlot({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
   return (
     <>
       {children}
-      <div className="h-[var(--header-height)] shrink-0" aria-hidden="true" />
+      {!isHome ? (
+        <div className="h-[var(--header-height)] shrink-0" aria-hidden="true" />
+      ) : null}
     </>
   );
 }

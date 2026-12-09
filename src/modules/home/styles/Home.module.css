@@ -1,11 +1,12 @@
 .heroSection {
   position: relative;
-  min-height: clamp(520px, 78vh, 760px);
+  min-height: clamp(620px, 88vh, 860px);
   display: flex;
   align-items: center;
-  background-color: #070b14;
-  color: #f8fafc;
+  background-color: #121312;
+  color: #faf8f3;
   overflow: hidden;
+  padding-top: var(--header-height);
 }
 
 @keyframes heroKenBurns {
@@ -13,7 +14,7 @@
     transform: scale(1);
   }
   100% {
-    transform: scale(1.07);
+    transform: scale(1.06);
   }
 }
 
@@ -25,7 +26,7 @@
 
 .heroMedia img,
 .heroMedia video {
-  animation: heroKenBurns 22s ease-in-out infinite alternate;
+  animation: heroKenBurns 20s ease-in-out infinite alternate;
 }
 
 .heroOverlay {
@@ -33,10 +34,10 @@
   inset: 0;
   z-index: 1;
   background: linear-gradient(
-    98deg,
-    rgba(7, 11, 20, 0.9) 0%,
-    rgba(11, 17, 32, 0.68) 48%,
-    rgba(7, 11, 20, 0.35) 100%
+    95deg,
+    rgba(18, 19, 18, 0.9) 0%,
+    rgba(18, 19, 18, 0.68) 52%,
+    rgba(18, 19, 18, 0.42) 100%
   );
 }
 
@@ -46,43 +47,43 @@
   max-width: var(--container-max);
   width: 100%;
   margin: 0 auto;
-  padding: 3rem 1rem;
+  padding: 3.5rem 1rem 3rem;
 }
 
 @media (min-width: 640px) {
   .container {
-    padding: 4rem 1.5rem;
+    padding: 4.5rem 1.5rem 3.5rem;
   }
 }
 
 .section {
-  padding: 3.5rem 0;
+  padding: 4rem 0;
+  background-color: #faf8f3;
+  color: #121312;
 }
 
 .sectionMuted {
-  padding: 3.5rem 0;
-  background-color: #f1f5f9;
-  background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-  background-size: 24px 24px;
+  padding: 4rem 0;
+  background-color: #f2ede4;
+  color: #121312;
 }
 
 .sectionDark {
-  padding: 4rem 0;
-  background: radial-gradient(circle at 85% 15%, rgba(242, 103, 34, 0.12), transparent 45%),
-    radial-gradient(circle at 15% 85%, rgba(200, 151, 56, 0.1), transparent 40%),
-    linear-gradient(180deg, #070b14 0%, #0b1120 100%);
-  color: #f8fafc;
+  padding: 4.5rem 0;
+  background: radial-gradient(circle at 85% 15%, rgba(200, 164, 93, 0.08), transparent 45%),
+    linear-gradient(180deg, #121312 0%, #1b1d1b 100%);
+  color: #faf8f3;
 }
 
 @media (min-width: 768px) {
   .section {
-    padding: 5rem 0;
+    padding: 5.5rem 0;
   }
   .sectionMuted {
-    padding: 5rem 0;
+    padding: 5.5rem 0;
   }
   .sectionDark {
-    padding: 5.5rem 0;
+    padding: 6rem 0;
   }
 }
 
@@ -100,42 +101,43 @@
 
 .eyebrow {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #277957;
+  color: #9a7b3e;
 }
 
 .eyebrowLight {
   font-family: var(--font-jetbrains), monospace;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #e1ba68;
+  color: #c8a45d;
 }
 
 .sectionHeading {
-  margin-top: 0.65rem;
-  font-family: var(--font-jakarta), sans-serif;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
+  margin-top: 0.7rem;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
 .mediaFrame {
   position: relative;
   aspect-ratio: 16 / 10;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  background-color: #0c291e;
-  border: 1px solid rgba(200, 151, 56, 0.22);
-  box-shadow: 0 22px 48px -20px rgba(6, 22, 16, 0.35);
+  background-color: #1b1d1b;
+  border: 1px solid rgba(200, 164, 93, 0.28);
+  box-shadow: 0 24px 48px -24px rgba(18, 19, 18, 0.35);
 }
 
 .mediaFrame img {
-  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mediaFrame:hover img {
@@ -143,31 +145,29 @@
 }
 
 .cardSurface {
-  border-radius: 14px;
-  border: 1px solid rgba(12, 41, 30, 0.1);
+  border-radius: 12px;
+  border: 1px solid #e4dec9;
   background-color: #ffffff;
-  box-shadow: 0 8px 24px -14px rgba(12, 41, 30, 0.12);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  box-shadow: 0 8px 24px -16px rgba(18, 19, 18, 0.1);
+  transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
 }
 
 .cardSurface:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 44px -18px rgba(12, 41, 30, 0.2);
-  border-color: rgba(200, 151, 56, 0.55);
+  box-shadow: 0 20px 42px -18px rgba(18, 19, 18, 0.18);
+  border-color: #c8a45d;
 }
 
 .darkCardSurface {
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background-color: rgba(19, 60, 44, 0.45);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.4);
+  border-radius: 12px;
+  border: 1px solid rgba(250, 248, 243, 0.12);
+  background-color: #1b1d1b;
+  box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.45);
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
 .darkCardSurface:hover {
   transform: translateY(-4px);
-  border-color: rgba(225, 186, 104, 0.65);
-  box-shadow: 0 20px 40px -16px rgba(200, 151, 56, 0.18);
+  border-color: rgba(200, 164, 93, 0.6);
+  box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.55);
 }

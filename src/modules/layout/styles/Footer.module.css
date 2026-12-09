@@ -1,7 +1,7 @@
 .footer {
-  background-color: #070b14;
-  color: rgba(248, 250, 252, 0.86);
-  border-top: 1px solid rgba(225, 186, 104, 0.16);
+  background-color: #121312;
+  color: rgba(250, 248, 243, 0.86);
+  border-top: 1px solid rgba(200, 164, 93, 0.18);
 }
 
 .container {
@@ -40,9 +40,9 @@
 .colTitle {
   font-size: 0.78rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #e1ba68;
+  color: #c8a45d;
   margin-bottom: 1rem;
 }
 
@@ -59,7 +59,7 @@
 }
 
 .footerLink:hover {
-  color: #e1ba68;
+  color: #c8a45d;
 }
 
 .contactList {
@@ -100,8 +100,8 @@
 }
 
 .socialBadge:hover {
-  background-color: #c89738;
-  color: #061610;
+  background-color: #c8a45d;
+  color: #121312;
 }
 
 .bottomBar {

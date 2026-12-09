@@ -32,20 +32,20 @@ export function Leadership({
       <div className={styles.inner}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#f26722] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
               {eyebrow || "Leadership"}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[#0f172a]">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312]">
               {title || "Executive Leadership"}
             </h2>
             {description ? (
-              <p className="mt-3 text-base text-[#334155]">{description}</p>
+              <p className="mt-3 text-base text-[#464844]">{description}</p>
             ) : null}
           </Reveal>
 
           <Link
             href="/contact"
-            className="btn-solar-gradient inline-flex items-center gap-2 self-start rounded-lg px-5 py-3 text-sm font-semibold"
+            className="inline-flex items-center gap-2 self-start rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
           >
             <span>Connect with Our Team</span>
             <ArrowRight className="h-4 w-4" />
@@ -57,7 +57,7 @@ export function Leadership({
             {sortedLeaders.map((leader, idx) => (
               <Reveal key={`${leader.fullName}-${idx}`} delay={idx * 0.05}>
                 <article className={`${styles.leaderCard} flex h-full flex-col`}>
-                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-gradient-to-br from-[#070b14] via-[#0b1120] to-[#131c31]">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#121312]">
                     {leader.photo ? (
                       <StrapiImage
                         media={leader.photo}
@@ -69,8 +69,8 @@ export function Leadership({
                       />
                     ) : (
                       <div className="bg-luxury-pattern flex h-full w-full flex-col items-center justify-center p-6">
-                        <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#e1ba68]/50 bg-[#070b14]/80 shadow-[0_0_30px_rgba(242,103,34,0.2)]">
-                          <span className="font-display text-2xl font-bold tracking-wider text-[#e1ba68]">
+                        <div className="flex h-20 w-20 items-center justify-center rounded-full border border-[#c8a45d]/55 bg-[#1b1d1b] shadow-lg">
+                          <span className="font-display text-2xl font-semibold tracking-wider text-[#e2c88c]">
                             {leader.fullName
                               .split(" ")
                               .filter(Boolean)
@@ -79,32 +79,32 @@ export function Leadership({
                               .join("")}
                           </span>
                         </div>
-                        <span className="mt-3 font-mono text-[10px] tracking-[0.2em] text-[#e1ba68]/70 uppercase">
-                          Executive Board
+                        <span className="mt-3 font-mono text-[10px] tracking-[0.2em] text-[#c8a45d]/80 uppercase">
+                          Board of Directors
                         </span>
                       </div>
                     )}
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <h3 className="font-display text-xl font-semibold text-[#0f172a]">
+                    <h3 className="font-display text-2xl font-semibold text-[#121312]">
                       {leader.fullName}
                     </h3>
-                    <p className="mt-1 text-sm font-medium text-[#f26722]">
+                    <p className="mt-1 text-sm font-medium text-[#9a7b3e]">
                       {leader.designation}
                     </p>
                     {leader.department ? (
-                      <p className="mt-0.5 text-xs text-[#64748b]">{leader.department}</p>
+                      <p className="mt-0.5 text-xs text-[#6b6d69]">{leader.department}</p>
                     ) : null}
                     {leader.shortBio ? (
-                      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#334155]">
+                      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#464844]">
                         {leader.shortBio}
                       </p>
                     ) : null}
-                    <div className="mt-5 flex items-center justify-between border-t border-[#e2e8f0] pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#e4dec9] pt-4">
                       <button
                         type="button"
                         onClick={() => setSelectedLeader(leader)}
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b1120] transition hover:text-[#f26722]"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#121312] transition hover:text-[#9a7b3e]"
                       >
                         <span>View Profile</span>
                         <ArrowRight className="h-3.5 w-3.5" />

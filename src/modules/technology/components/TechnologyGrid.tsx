@@ -11,7 +11,7 @@ export function TechnologyCard({ item }: { item: TechnologyItem }) {
       href={`/technology/${item.slug}`}
       className={`${styles.card} group flex h-full flex-col`}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0c291e]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1b1d1b]">
         <StrapiImage
           media={item.coverImage}
           fallbackAlt={item.title}
@@ -20,22 +20,22 @@ export function TechnologyCard({ item }: { item: TechnologyItem }) {
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded-md bg-[#061610]/85 px-2.5 py-1 text-xs font-semibold text-[#e1ba68]">
+        <span className="absolute left-4 top-4 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#e2c88c]">
           {item.deploymentStatus}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <span className="text-xs font-semibold tracking-wide text-[#277957] uppercase">
+        <span className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
           {item.category}
         </span>
-        <h2 className="mt-2 font-display text-xl font-semibold text-[#0f1412]">
+        <h2 className="mt-2 font-display text-2xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
           {item.title}
         </h2>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#33403a]">
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#464844]">
           {item.summary}
         </p>
-        <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[#e2ded3] pt-3.5 text-xs font-semibold text-[#0c291e]">
+        <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[#e4dec9] pt-3.5 text-xs font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
           <span>Read Technology Details</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </span>
