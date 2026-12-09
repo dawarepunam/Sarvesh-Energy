@@ -21,32 +21,32 @@ export function TechnologyCard({
       onClick={() => onSelect?.(item)}
       className={`${styles.card} group flex h-full w-full flex-col text-left`}
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1b1d1b]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1b1d1b]">
         <StrapiImage
           media={item.coverImage}
           fallbackAlt={item.title}
           preferredSize="medium"
           fill
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 768px) 100vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-4 top-4 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2.5 py-1 font-mono text-[11px] font-semibold text-[#e2c88c]">
+        <span className="absolute left-3 top-3 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#e2c88c]">
           {item.deploymentStatus}
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-6">
-        <span className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+      <div className="flex flex-1 flex-col p-4">
+        <span className="font-mono text-[10px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
           {item.category}
         </span>
-        <h2 className="mt-2 font-display text-2xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
           {item.title}
         </h2>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#464844]">
+        <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#464844]">
           {item.summary}
         </p>
-        <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[#e4dec9] pt-3.5 text-xs font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
-          <span>View Technical Details</span>
+        <span className="mt-4 inline-flex items-center gap-1.5 border-t border-[#e4dec9] pt-3 text-xs font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+          <span>View Details</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </span>
       </div>
@@ -67,11 +67,16 @@ export function TechnologyGrid({
 
   useEffect(() => {
     if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setSelected(null);
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [selected]);
 
   if (isError) {
@@ -93,7 +98,7 @@ export function TechnologyGrid({
       <section className="py-14">
         <div className={styles.inner}>
           {items.length > 0 ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {items.map((item) => (
                 <TechnologyCard
                   key={item.documentId}
