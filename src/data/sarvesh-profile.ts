@@ -4,9 +4,8 @@ function makeMedia(fileName: string, alt: string): StrapiMedia {
   return {
     id: 1,
     documentId: fileName,
-    name: fileName,
     alternativeText: alt,
-    url: `/site-media/${fileName}`,
+    url: `/images/${fileName}`,
     width: 1600,
     height: 1000,
   };
@@ -15,7 +14,6 @@ function makeMedia(fileName: string, alt: string): StrapiMedia {
 const LOGO_MEDIA: StrapiMedia = {
   id: 99,
   documentId: "sarvesh-emblem",
-  name: "sarvesh-emblem.svg",
   alternativeText: "Sarvesh Energy Private Ltd. Logo",
   url: "/images/sarvesh-emblem.svg",
   width: 120,

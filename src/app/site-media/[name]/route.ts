@@ -28,7 +28,7 @@ export async function GET(
 
   for (const filePath of candidates) {
     try {
-      const data = await fs.readFile(filePath);
+      const data = await fs.readFile(/*turbopackIgnore: true*/ filePath);
       return new NextResponse(data, {
         status: 200,
         headers: {
