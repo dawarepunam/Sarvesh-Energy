@@ -90,7 +90,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: #e1ba68;
+  color: #a5d66b;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -161,7 +161,7 @@
 
 .navLinkActive {
   color: #a5d66b;
-  background-color: rgba(200, 164, 93, 0.12);
+  background-color: rgba(139, 195, 74, 0.16);
 }
 
 .dropdownMenu {
