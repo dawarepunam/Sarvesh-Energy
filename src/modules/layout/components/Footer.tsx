@@ -44,7 +44,7 @@ export function Footer({ settings }: { settings: GlobalSettingsData | null }) {
               <img
                 src="/images/sarvesh-emblem.svg"
                 alt={siteName}
-                className="h-10 w-10 shrink-0 object-contain"
+                className="h-14 w-14 shrink-0 object-contain"
               />
               <h2 className={styles.brandHeading}>{siteName}</h2>
             </div>

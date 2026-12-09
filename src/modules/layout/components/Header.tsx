@@ -79,7 +79,7 @@ export function Header({ settings }: { settings: GlobalSettingsData | null }) {
               <img
                 src={logoUrl}
                 alt={settings?.logo?.alternativeText || siteName}
-                className="h-9 w-auto object-contain"
+                className="h-12 w-auto object-contain sm:h-14"
               />
             ) : (
               <span className={styles.brandMark} aria-hidden="true">
