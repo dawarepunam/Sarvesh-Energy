@@ -7,18 +7,18 @@
   height: var(--header-height);
   transition: background-color 0.32s ease, box-shadow 0.32s ease, border-color 0.32s ease, backdrop-filter 0.32s ease;
   background-color: #08291a;
-  border-bottom: 1px solid rgba(139, 195, 74, 0.22);
+  border-bottom: 1px solid #0d3b26;
 }
 
 .headerTransparent {
   background: linear-gradient(180deg, rgba(8, 41, 26, 0.78) 0%, rgba(8, 41, 26, 0) 100%);
-  border-bottom-color: rgba(249, 250, 248, 0.14);
+  border-bottom-color: rgba(13, 59, 38, 0.45);
 }
 
 .headerScrolled {
   background: rgba(8, 41, 26, 0.96);
   backdrop-filter: blur(14px);
-  border-bottom-color: rgba(139, 195, 74, 0.32);
+  border-bottom-color: #0d3b26;
   box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.45);
 }
 
