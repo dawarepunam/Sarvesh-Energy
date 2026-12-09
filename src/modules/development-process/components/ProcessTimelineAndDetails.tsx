@@ -158,12 +158,12 @@ export function ProcessTimeline({
   const activeStage = sorted[currentIndex];
 
   return (
-    <section className="bg-[#f2f0ea] py-16">
+    <section className="bg-[#f2ede4] py-16">
       <div className={styles.inner}>
-        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#277957] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
           {eyebrow || "5-Stage Lifecycle"}
         </p>
-        <h2 className="mt-2 font-display text-3xl font-bold text-[#0f1412]">
+        <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312]">
           {title || "End-to-End Project Delivery Framework"}
         </h2>
 
@@ -194,19 +194,19 @@ export function ProcessCTA({ data }: { data?: CallToActionData | null }) {
   return (
     <section className="py-16">
       <div className={styles.inner}>
-        <div className="rounded-2xl bg-[#0c291e] p-8 text-[#faf9f6] sm:p-12">
-          <h2 className="font-display text-2xl font-bold sm:text-3xl">
+        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+          <h2 className="font-display text-3xl font-semibold sm:text-4xl">
             {data?.title || "Partner with Sarvesh Energy Across Every Project Stage"}
           </h2>
           {data?.description ? (
-            <p className="mt-3 max-w-2xl text-sm text-[#faf9f6]/80 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
               {data.description}
             </p>
           ) : null}
           <div className="mt-6">
             <Link
               href={data?.primaryButton?.href || "/contact#enquiry-form"}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-6 py-3 text-sm font-semibold text-[#061610] transition hover:bg-[#e1ba68]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
             >
               <span>{data?.primaryButton?.label || "Enquire Now"}</span>
               <ArrowRight className="h-4 w-4" />

@@ -108,15 +108,15 @@ export function FutureOpportunities({
   if (!title && !summary) return null;
 
   return (
-    <section className="bg-[#061610] py-20 text-[#faf9f6]">
+    <section className="bg-[#121312] py-20 text-[#faf8f3]">
       <div className={styles.inner}>
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#e1ba68] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
               Strategic Horizons
             </p>
             {title ? (
-              <h2 className="mt-2 font-display text-3xl font-bold text-[#faf9f6]">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
                 {title}
               </h2>
             ) : null}

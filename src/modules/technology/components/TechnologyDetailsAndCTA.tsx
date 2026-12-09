@@ -106,18 +106,18 @@ export function TechnologyBenefits({
   if (!benefits || benefits.length === 0) return null;
 
   return (
-    <section className="bg-[#f2f0ea] py-14">
+    <section className="bg-[#f2ede4] py-14">
       <div className={styles.inner}>
-        <h2 className="font-display text-2xl font-bold text-[#0f1412]">
+        <h2 className="font-display text-3xl font-semibold text-[#121312]">
           Operational &amp; Yield Benefits
         </h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit, idx) => (
             <div
               key={`${benefit.title}-${idx}`}
-              className="rounded-xl border border-[#e2ded3] bg-[#faf9f6] p-6"
+              className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0c291e] text-[#e1ba68]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
                 <DynamicIcon name={benefit.iconName} className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-display text-lg font-semibold text-[#0f1412]">
