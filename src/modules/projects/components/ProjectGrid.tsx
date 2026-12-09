@@ -1,9 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { LayoutGrid, List } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, LayoutGrid, List, MapPin, X } from "lucide-react";
 import type { ProjectItem } from "../types/project.types";
 import { StatePanel } from "@/components/ui/StatePanel";
+import { StrapiImage } from "@/components/ui/StrapiImage";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectFilters, type ProjectFilterValues } from "./ProjectFilters";
 import styles from "../styles/Projects.module.css";
@@ -26,6 +28,24 @@ export function ProjectGrid({
 }) {
   const [filters, setFilters] = useState<ProjectFilterValues>(INITIAL_FILTERS);
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+  const [selected, setSelected] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [selected]);
 
   const types = useMemo(
     () => Array.from(new Set(projects.map((p) => p.projectType))).sort(),
@@ -125,12 +145,16 @@ export function ProjectGrid({
             <div
               className={
                 viewMode === "grid"
-                  ? "grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+                  ? "grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
                   : "grid gap-5 md:grid-cols-1"
               }
             >
               {filteredProjects.map((project) => (
-                <ProjectCard key={project.documentId} project={project} />
+                <ProjectCard
+                  key={project.documentId}
+                  project={project}
+                  onSelect={setSelected}
+                />
               ))}
             </div>
           ) : (
@@ -146,6 +170,112 @@ export function ProjectGrid({
           )}
         </div>
       </section>
+
+      {/* Slide-Over Project Details Sidebar */}
+      {selected ? (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-[#121312]/70 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.title}
+          onClick={() => setSelected(null)}
+        >
+          <aside
+            className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#c8a45d]/30 bg-[#faf8f3] text-[#121312] shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e4dec9] bg-[#121312] px-6 py-4 text-[#faf8f3]">
+              <div>
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#c8a45d] uppercase">
+                  {selected.projectType} · {selected.projectStatus}
+                </p>
+                <h2 className="mt-0.5 font-display text-2xl font-semibold">
+                  {selected.title}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label="Close project details"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#faf8f3]/20 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#c8a45d]"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="space-y-6 p-6">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#e4dec9] bg-[#1b1d1b]">
+                <StrapiImage
+                  media={selected.heroImage}
+                  fallbackAlt={selected.title}
+                  preferredSize="large"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 560px"
+                  className="object-cover"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e4dec9] bg-[#f2ede4]/70 px-4 py-3 text-xs">
+                <span className="inline-flex items-center gap-1.5 text-[#464844]">
+                  <MapPin className="h-3.5 w-3.5 text-[#9a7b3e]" />
+                  {selected.location}
+                  {selected.stateRegion ? `, ${selected.stateRegion}` : ""}
+                </span>
+                <span className="font-mono font-semibold text-[#121312]">
+                  {selected.capacityLabel}
+                </span>
+              </div>
+
+              <div>
+                <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                  Project Overview
+                </p>
+                <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#2a2c2a]">
+                  {selected.description || selected.summary}
+                </p>
+              </div>
+
+              {selected.specifications && selected.specifications.length > 0 ? (
+                <div className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                    Key Specifications
+                  </p>
+                  <div className="mt-3 space-y-2.5">
+                    {selected.specifications.map((spec, idx) => (
+                      <div
+                        key={`${spec.label}-${idx}`}
+                        className="flex items-center justify-between gap-4 border-b border-[#e4dec9] pb-2.5 text-sm last:border-b-0 last:pb-0"
+                      >
+                        <span className="text-[#464844]">{spec.label}</span>
+                        <span className="font-mono font-semibold text-[#121312]">
+                          {spec.value}
+                          {spec.unit ? ` ${spec.unit}` : ""}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : null}
+
+              <div className="flex flex-wrap gap-3 border-t border-[#e4dec9] pt-5">
+                <Link
+                  href={`/contact?project=${encodeURIComponent(selected.documentId)}&projectTitle=${encodeURIComponent(selected.title)}&category=Project%20Enquiry#enquiry-form`}
+                  className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                >
+                  <span>Enquire About Project</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={`/projects/${selected.slug}`}
+                  className="inline-flex items-center rounded-md border border-[#e4dec9] bg-[#ffffff] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+                >
+                  Open Full Page
+                </Link>
+              </div>
+            </div>
+          </aside>
+        </div>
+      ) : null}
     </>
   );
 }
