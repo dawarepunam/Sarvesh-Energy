@@ -87,7 +87,7 @@ export function FeaturedProjects({
                   href={`/projects/${project.slug}`}
                   className={`${styles.cardSurface} group flex h-full flex-col overflow-hidden`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0d3b26]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0d3b26]">
                     <StrapiImage
                       media={project.heroImage}
                       fallbackAlt={project.title}
@@ -96,24 +96,24 @@ export function FeaturedProjects({
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded border border-[#8bc34a]/40 bg-[#08291a]/88 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#a5d66b] uppercase">
+                    <span className="absolute left-3 top-3 rounded border border-[#8bc34a]/40 bg-[#08291a]/88 px-2 py-0.5 font-mono text-[10px] font-semibold tracking-wider text-[#a5d66b] uppercase">
                       {project.projectStatus}
                     </span>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#558b2f]">
+                  <div className="flex flex-1 flex-col p-4">
+                    <div className="flex items-center justify-between gap-2 text-[11px] font-medium text-[#558b2f]">
                       <span className="uppercase tracking-wider">{project.projectType}</span>
                       <span className="font-mono font-semibold text-[#08291a]">
                         {project.capacityLabel}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
+                    <h3 className="mt-1.5 font-display text-xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
                       {project.title}
                     </h3>
-                    <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#464844]">
+                    <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#464844]">
                       {project.summary}
                     </p>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#dce5d8] pt-3.5 text-xs text-[#6b6d69]">
+                    <div className="mt-4 flex items-center justify-between border-t border-[#dce5d8] pt-3 text-xs text-[#6b6d69]">
                       <span className="inline-flex items-center gap-1.5">
                         <MapPin className="h-3.5 w-3.5 text-[#558b2f]" />
                         {project.location}
