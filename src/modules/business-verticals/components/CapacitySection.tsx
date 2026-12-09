@@ -63,11 +63,13 @@ export function CapacitySection({
                         </span>
                       ) : null}
                     </div>
-                    <div className="mt-2 text-base font-semibold text-[#faf9f6]">
+                    <div className="mt-2 min-h-[3rem] text-base leading-snug font-semibold text-[#faf9f6]">
                       {metric.label}
                     </div>
                     {metric.caption ? (
-                      <p className="mt-1.5 text-sm text-[#faf9f6]/75">{metric.caption}</p>
+                      <p className="mt-1.5 min-h-[3.75rem] text-sm leading-relaxed text-[#faf9f6]/75">
+                        {metric.caption}
+                      </p>
                     ) : null}
                   </div>
                   {metric.verificationNote ? (
