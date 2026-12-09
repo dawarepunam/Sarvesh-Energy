@@ -23,11 +23,11 @@ export function VerticalHighlights({
             {title || "Vertical Capabilities"}
           </h2>
         </Reveal>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
-            <Reveal key={`${item.title}-${idx}`} delay={idx * 0.05}>
-              <article className="rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-6 transition hover:border-[#8bc34a]">
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
+            <Reveal key={`${item.title}-${idx}`} delay={idx * 0.05} className="h-full">
+              <article className="flex h-full flex-col rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-6 transition hover:border-[#8bc34a]">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
                   <DynamicIcon name={item.iconName} className="h-5 w-5" />
                 </div>
                 {item.metric ? (
@@ -35,11 +35,13 @@ export function VerticalHighlights({
                     {item.metric}
                   </p>
                 ) : null}
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#08291a]">
+                <h3 className="mt-3 font-display text-xl font-semibold text-[#08291a]">
                   {item.title}
                 </h3>
                 {item.description ? (
-                  <p className="mt-2 text-sm text-[#464844]">{item.description}</p>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-[#464844]">
+                    {item.description}
+                  </p>
                 ) : null}
               </article>
             </Reveal>
