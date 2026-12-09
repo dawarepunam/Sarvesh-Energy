@@ -318,16 +318,7 @@ export const STATIC_SINGLE_TYPES: Record<string, unknown> = {
     logoLight: LOGO_MEDIA,
     navigationItems: [
       { label: "Home", href: "/" },
-      {
-        label: "Company",
-        href: "/company",
-        subItems: [
-          { label: "About Us", href: "/company#about", description: "Corporate profile & CRS Group heritage" },
-          { label: "Vision & Mission", href: "/company#vision-mission", description: "Long-term clean energy direction" },
-          { label: "Core Values", href: "/company#core-values", description: "6 guiding enterprise principles" },
-          { label: "Leadership", href: "/company#leadership", description: "Directors & Promoters" },
-        ],
-      },
+      { label: "About Company", href: "/company" },
       {
         label: "Business Verticals",
         href: "/business-verticals",

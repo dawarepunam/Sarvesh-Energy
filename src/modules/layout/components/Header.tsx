@@ -14,16 +14,7 @@ import styles from "../styles/Header.module.css";
 
 const STRUCTURAL_NAVIGATION: NavigationItem[] = [
   { label: "Home", href: "/" },
-  {
-    label: "Company",
-    href: "/company",
-    subItems: [
-      { label: "About Us", href: "/company#about" },
-      { label: "Vision & Mission", href: "/company#vision-mission" },
-      { label: "Core Values", href: "/company#core-values" },
-      { label: "Leadership", href: "/company#leadership" },
-    ],
-  },
+  { label: "About Company", href: "/company" },
   {
     label: "Business Verticals",
     href: "/business-verticals",
