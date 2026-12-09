@@ -1,7 +1,7 @@
 .footer {
-  background-color: #121312;
-  color: rgba(250, 248, 243, 0.86);
-  border-top: 1px solid rgba(200, 164, 93, 0.18);
+  background-color: #08291a;
+  color: rgba(249, 250, 248, 0.88);
+  border-top: 2px solid #8bc34a;
 }
 
 .container {
@@ -42,7 +42,7 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #c8a45d;
+  color: #8bc34a;
   margin-bottom: 1rem;
 }
 
