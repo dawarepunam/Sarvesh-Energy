@@ -54,7 +54,7 @@ export function FeaturedProjects({
                   type="button"
                   onClick={rotatePrev}
                   aria-label="Previous project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e4dec9] bg-[#ffffff] text-[#121312] transition hover:border-[#c8a45d]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#dce5d8] bg-[#ffffff] text-[#08291a] transition hover:border-[#8bc34a]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -62,7 +62,7 @@ export function FeaturedProjects({
                   type="button"
                   onClick={rotateNext}
                   aria-label="Next project"
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#e4dec9] bg-[#ffffff] text-[#121312] transition hover:border-[#c8a45d]"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#dce5d8] bg-[#ffffff] text-[#08291a] transition hover:border-[#8bc34a]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -71,7 +71,7 @@ export function FeaturedProjects({
 
             <Link
               href={showcase?.cta?.href || "/projects"}
-              className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-5 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
             >
               <span>{showcase?.cta?.label || "View All Projects"}</span>
               <ArrowRight className="h-4 w-4" />
@@ -87,7 +87,7 @@ export function FeaturedProjects({
                   href={`/projects/${project.slug}`}
                   className={`${styles.cardSurface} group flex h-full flex-col overflow-hidden`}
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#1b1d1b]">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0d3b26]">
                     <StrapiImage
                       media={project.heroImage}
                       fallbackAlt={project.title}
@@ -96,29 +96,29 @@ export function FeaturedProjects({
                       sizes="(max-width: 768px) 100vw, 33vw"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
-                    <span className="absolute left-4 top-4 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#e2c88c] uppercase">
+                    <span className="absolute left-4 top-4 rounded border border-[#8bc34a]/40 bg-[#08291a]/88 px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#a5d66b] uppercase">
                       {project.projectStatus}
                     </span>
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#9a7b3e]">
+                    <div className="flex items-center justify-between gap-2 text-xs font-medium text-[#558b2f]">
                       <span className="uppercase tracking-wider">{project.projectType}</span>
-                      <span className="font-mono font-semibold text-[#121312]">
+                      <span className="font-mono font-semibold text-[#08291a]">
                         {project.capacityLabel}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-2xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+                    <h3 className="mt-2 font-display text-2xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
                       {project.title}
                     </h3>
                     <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#464844]">
                       {project.summary}
                     </p>
-                    <div className="mt-5 flex items-center justify-between border-t border-[#e4dec9] pt-3.5 text-xs text-[#6b6d69]">
+                    <div className="mt-5 flex items-center justify-between border-t border-[#dce5d8] pt-3.5 text-xs text-[#6b6d69]">
                       <span className="inline-flex items-center gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-[#9a7b3e]" />
+                        <MapPin className="h-3.5 w-3.5 text-[#558b2f]" />
                         {project.location}
                       </span>
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#08291a] group-hover:text-[#558b2f]">
                         View Project Details <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>

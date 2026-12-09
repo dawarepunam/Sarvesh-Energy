@@ -97,15 +97,15 @@ export function ResponsibleDevelopment({
   if (!title && !summary) return null;
 
   return (
-    <section className="bg-[#121312] py-20 text-[#faf8f3]">
+    <section className="bg-[#08291a] py-20 text-[#f9faf8]">
       <div className={styles.inner}>
         <div className="grid items-center gap-10 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
               Governance &amp; Communities
             </p>
             {title ? (
-              <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+              <h2 className="mt-2 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl">
                 {title}
               </h2>
             ) : null}
@@ -153,24 +153,24 @@ export function SustainabilityHighlights({
   return (
     <section className={styles.section}>
       <div className={styles.inner}>
-        <h2 className="font-display text-3xl font-semibold text-[#121312]">
+        <h2 className="font-display text-3xl font-semibold text-[#08291a]">
           {title || "Sustainability Commitments"}
         </h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {highlights.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-6 transition hover:border-[#c8a45d]"
+              className="rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-6 transition hover:border-[#8bc34a]"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
                 <DynamicIcon name={item.iconName} className="h-5 w-5" />
               </div>
               {item.metric ? (
-                <p className="mt-4 font-mono text-2xl font-bold text-[#121312]">
+                <p className="mt-4 font-mono text-2xl font-bold text-[#08291a]">
                   {item.metric}
                 </p>
               ) : null}
-              <h3 className="mt-2 font-display text-xl font-semibold text-[#121312]">
+              <h3 className="mt-2 font-display text-xl font-semibold text-[#08291a]">
                 {item.title}
               </h3>
               <p className="mt-2 text-sm text-[#464844]">{item.description}</p>
@@ -188,17 +188,17 @@ export function SustainabilityCTA({ data }: { data?: CallToActionData | null }) 
   return (
     <section className="pb-16">
       <div className={styles.inner}>
-        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+        <div className="rounded-xl border border-[#8bc34a]/30 bg-[#08291a] p-8 text-[#f9faf8] sm:p-12">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">{data.title}</h2>
           {data.description ? (
-            <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-[#f9faf8]/80 sm:text-base">
               {data.description}
             </p>
           ) : null}
           <div className="mt-6">
             <Link
               href={data.primaryButton?.href || "/contact#enquiry-form"}
-              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
             >
               <span>{data.primaryButton?.label || "Enquire Now"}</span>
               <ArrowRight className="h-4 w-4" />

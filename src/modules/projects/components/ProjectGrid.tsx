@@ -174,19 +174,19 @@ export function ProjectGrid({
       {/* Slide-Over Project Details Sidebar */}
       {selected ? (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#121312]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-[#08291a]/70 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
           onClick={() => setSelected(null)}
         >
           <aside
-            className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#c8a45d]/30 bg-[#faf8f3] text-[#121312] shadow-2xl"
+            className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#8bc34a]/30 bg-[#f9faf8] text-[#08291a] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e4dec9] bg-[#121312] px-6 py-4 text-[#faf8f3]">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dce5d8] bg-[#08291a] px-6 py-4 text-[#f9faf8]">
               <div>
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#c8a45d] uppercase">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#8bc34a] uppercase">
                   {selected.projectType} · {selected.projectStatus}
                 </p>
                 <h2 className="mt-0.5 font-display text-2xl font-semibold">
@@ -197,14 +197,14 @@ export function ProjectGrid({
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close project details"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#faf8f3]/20 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#c8a45d]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#f9faf8]/20 text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#8bc34a]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-6 p-6">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#e4dec9] bg-[#1b1d1b]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#dce5d8] bg-[#0d3b26]">
                 <StrapiImage
                   media={selected.heroImage}
                   fallbackAlt={selected.title}
@@ -215,19 +215,19 @@ export function ProjectGrid({
                 />
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#e4dec9] bg-[#f2ede4]/70 px-4 py-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#dce5d8] bg-[#f1f5ef]/70 px-4 py-3 text-xs">
                 <span className="inline-flex items-center gap-1.5 text-[#464844]">
-                  <MapPin className="h-3.5 w-3.5 text-[#9a7b3e]" />
+                  <MapPin className="h-3.5 w-3.5 text-[#558b2f]" />
                   {selected.location}
                   {selected.stateRegion ? `, ${selected.stateRegion}` : ""}
                 </span>
-                <span className="font-mono font-semibold text-[#121312]">
+                <span className="font-mono font-semibold text-[#08291a]">
                   {selected.capacityLabel}
                 </span>
               </div>
 
               <div>
-                <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
                   Project Overview
                 </p>
                 <p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-[#2a2c2a]">
@@ -236,18 +236,18 @@ export function ProjectGrid({
               </div>
 
               {selected.specifications && selected.specifications.length > 0 ? (
-                <div className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-5">
-                  <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                <div className="rounded-xl border border-[#dce5d8] bg-[#ffffff] p-5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
                     Key Specifications
                   </p>
                   <div className="mt-3 space-y-2.5">
                     {selected.specifications.map((spec, idx) => (
                       <div
                         key={`${spec.label}-${idx}`}
-                        className="flex items-center justify-between gap-4 border-b border-[#e4dec9] pb-2.5 text-sm last:border-b-0 last:pb-0"
+                        className="flex items-center justify-between gap-4 border-b border-[#dce5d8] pb-2.5 text-sm last:border-b-0 last:pb-0"
                       >
                         <span className="text-[#464844]">{spec.label}</span>
-                        <span className="font-mono font-semibold text-[#121312]">
+                        <span className="font-mono font-semibold text-[#08291a]">
                           {spec.value}
                           {spec.unit ? ` ${spec.unit}` : ""}
                         </span>
@@ -257,17 +257,17 @@ export function ProjectGrid({
                 </div>
               ) : null}
 
-              <div className="flex flex-wrap gap-3 border-t border-[#e4dec9] pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-[#dce5d8] pt-5">
                 <Link
                   href={`/contact?project=${encodeURIComponent(selected.documentId)}&projectTitle=${encodeURIComponent(selected.title)}&category=Project%20Enquiry#enquiry-form`}
-                  className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-5 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
                 >
                   <span>Enquire About Project</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href={`/projects/${selected.slug}`}
-                  className="inline-flex items-center rounded-md border border-[#e4dec9] bg-[#ffffff] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+                  className="inline-flex items-center rounded-md border border-[#dce5d8] bg-[#ffffff] px-5 py-3 text-sm font-semibold text-[#08291a] transition hover:border-[#8bc34a]"
                 >
                   Open Full Page
                 </Link>

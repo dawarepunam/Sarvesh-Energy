@@ -22,7 +22,7 @@ export function LatestNewsPreview({ articles }: { articles: NewsItem[] }) {
 
           <Link
             href="/news"
-            className="inline-flex items-center gap-2 self-start rounded-md border border-[#121312] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#121312] hover:text-[#faf8f3]"
+            className="inline-flex items-center gap-2 self-start rounded-md border border-[#08291a] px-5 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#08291a] hover:text-[#f9faf8]"
           >
             <span>All News &amp; Updates</span>
             <ArrowRight className="h-4 w-4" />
@@ -36,7 +36,7 @@ export function LatestNewsPreview({ articles }: { articles: NewsItem[] }) {
                 href={`/news/${article.slug}`}
                 className={`${styles.cardSurface} group flex h-full flex-col overflow-hidden`}
               >
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1b1d1b]">
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0d3b26]">
                   <StrapiImage
                     media={article.coverImage}
                     fallbackAlt={article.title}
@@ -48,7 +48,7 @@ export function LatestNewsPreview({ articles }: { articles: NewsItem[] }) {
                 </div>
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                    <span className="font-semibold tracking-wider text-[#558b2f] uppercase">
                       {article.category}
                     </span>
                     <span className="inline-flex items-center gap-1 font-mono text-[#6b6d69]">
@@ -56,13 +56,13 @@ export function LatestNewsPreview({ articles }: { articles: NewsItem[] }) {
                       {article.publishedDate}
                     </span>
                   </div>
-                  <h3 className="mt-2 font-display text-2xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+                  <h3 className="mt-2 font-display text-2xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
                     {article.title}
                   </h3>
                   <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-[#464844]">
                     {article.summary}
                   </p>
-                  <span className="mt-5 inline-flex items-center gap-1 border-t border-[#e4dec9] pt-3.5 text-xs font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+                  <span className="mt-5 inline-flex items-center gap-1 border-t border-[#dce5d8] pt-3.5 text-xs font-semibold text-[#08291a] group-hover:text-[#558b2f]">
                     Read More <ArrowRight className="h-3.5 w-3.5" />
                   </span>
                 </div>

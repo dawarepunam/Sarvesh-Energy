@@ -72,10 +72,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       data-scroll-behavior="smooth"
       className={`${inter.variable} ${cormorant.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col bg-[#faf8f3] text-[#121312]">
+      <body className="flex min-h-full flex-col bg-[#f9faf8] text-[#08291a]">
         <Suspense
           fallback={
-            <header className="fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] border-b border-[#c8a45d]/15 bg-[#121312]/90" />
+            <header className="fixed top-0 left-0 right-0 z-50 h-[var(--header-height)] border-b border-[#8bc34a]/15 bg-[#08291a]/90" />
           }
         >
           <PublicHeaderSlot>
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </PublicHeaderSlot>
         </Suspense>
         <main className="flex-1">{children}</main>
-        <Suspense fallback={<footer className="h-48 bg-[#121312]" />}>
+        <Suspense fallback={<footer className="h-48 bg-[#08291a]" />}>
           <PublicFooterSlot>
             <GlobalFooter />
             <BackToTop />

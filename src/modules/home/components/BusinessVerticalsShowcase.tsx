@@ -39,16 +39,16 @@ export function BusinessVerticalsShowcase({
   return (
     <section className={styles.sectionDark} aria-label="Business Verticals">
       <div className={styles.sectionInner}>
-        <div className="flex flex-col justify-between gap-6 border-b border-[#faf8f3]/12 pb-10 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 border-b border-[#f9faf8]/12 pb-10 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
             <p className={styles.eyebrowLight}>
               {showcase?.eyebrow || "02 | Business Verticals"}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl lg:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl lg:text-5xl">
               {showcase?.title || "Wind Energy & Solar Energy"}
             </h2>
             {showcase?.description ? (
-              <p className="mt-4 text-base leading-relaxed text-[#faf8f3]/75">
+              <p className="mt-4 text-base leading-relaxed text-[#f9faf8]/75">
                 {showcase.description}
               </p>
             ) : null}
@@ -73,7 +73,7 @@ export function BusinessVerticalsShowcase({
                 alt="Sarvesh Energy Wind Energy Turbines"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#c8a45d]/35 bg-[#121312]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#e2c88c] uppercase backdrop-blur-xs">
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#8bc34a]/35 bg-[#08291a]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#a5d66b] uppercase backdrop-blur-xs">
                 <Wind className="h-3.5 w-3.5" />
                 <span>Wind Energy Vertical</span>
               </span>
@@ -117,7 +117,7 @@ export function BusinessVerticalsShowcase({
         </div>
 
         {/* Vertical 2: Solar Energy */}
-        <div className="mt-16 grid items-center gap-10 border-t border-[#faf8f3]/12 pt-16 lg:grid-cols-12">
+        <div className="mt-16 grid items-center gap-10 border-t border-[#f9faf8]/12 pt-16 lg:grid-cols-12">
           <Reveal className="order-2 lg:order-1 lg:col-span-6">
             <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
               Vertical 02 · Utility Solar PV
@@ -161,7 +161,7 @@ export function BusinessVerticalsShowcase({
                 alt="Utility-Scale Solar Energy Infrastructure"
                 className="h-full w-full object-cover"
               />
-              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#c8a45d]/35 bg-[#121312]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#e2c88c] uppercase backdrop-blur-xs">
+              <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md border border-[#8bc34a]/35 bg-[#08291a]/85 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#a5d66b] uppercase backdrop-blur-xs">
                 <Sun className="h-3.5 w-3.5" />
                 <span>Solar Energy Vertical</span>
               </span>

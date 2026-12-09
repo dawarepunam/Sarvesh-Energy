@@ -27,17 +27,17 @@ export function CompanyOverview({ data }: { data?: OverviewSectionData | null })
               <RichTextBlocks content={data.body} />
             </div>
 
-            <div className="mt-6 grid gap-4 border-t border-[#e4dec9] pt-6 sm:grid-cols-2">
-              <div className="rounded-lg border border-[#e4dec9] bg-[#f2ede4]/70 p-4">
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+            <div className="mt-6 grid gap-4 border-t border-[#dce5d8] pt-6 sm:grid-cols-2">
+              <div className="rounded-lg border border-[#dce5d8] bg-[#f1f5ef]/70 p-4">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#558b2f] uppercase">
                   Our Vision
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2a2c2a]">
                   To grow as a trusted renewable energy enterprise delivering sustainable power through responsible investment and strategic infrastructure.
                 </p>
               </div>
-              <div className="rounded-lg border border-[#e4dec9] bg-[#f2ede4]/70 p-4">
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+              <div className="rounded-lg border border-[#dce5d8] bg-[#f1f5ef]/70 p-4">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#558b2f] uppercase">
                   Our Mission
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-[#2a2c2a]">
@@ -49,7 +49,7 @@ export function CompanyOverview({ data }: { data?: OverviewSectionData | null })
             <div className="mt-7">
               <Link
                 href={data.cta?.href || "/company"}
-                className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-6 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-6 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
               >
                 <span>{data.cta?.label || "Explore Company Profile"}</span>
                 <ArrowRight className="h-4 w-4" />

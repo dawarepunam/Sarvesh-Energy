@@ -80,18 +80,18 @@ export function GenerationCapacity({
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((item, idx) => (
             <Reveal key={`${item.label}-${idx}`} delay={idx * 0.06}>
-              <div className="group flex h-full flex-col justify-between rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#c8a45d]">
+              <div className="group flex h-full flex-col justify-between rounded-xl border border-[#dce5d8] bg-[#ffffff] p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-[#8bc34a]">
                 <div>
-                  <div className="h-0.5 w-12 bg-gradient-to-r from-[#c8a45d] to-[#9a7b3e]" />
-                  <div className="mt-5 font-mono text-2xl font-bold text-[#121312] sm:text-3xl">
+                  <div className="h-0.5 w-12 bg-gradient-to-r from-[#8bc34a] to-[#558b2f]" />
+                  <div className="mt-5 font-mono text-2xl font-bold text-[#08291a] sm:text-3xl">
                     <AnimatedMetricValue raw={item.value} />
                     {item.unit ? (
-                      <span className="ml-1 text-base font-medium text-[#9a7b3e]">
+                      <span className="ml-1 text-base font-medium text-[#558b2f]">
                         {item.unit}
                       </span>
                     ) : null}
                   </div>
-                  <div className="mt-2 text-base font-semibold text-[#121312]">
+                  <div className="mt-2 text-base font-semibold text-[#08291a]">
                     {item.label}
                   </div>
                   {item.caption ? (
@@ -99,7 +99,7 @@ export function GenerationCapacity({
                   ) : null}
                 </div>
                 {item.verificationNote ? (
-                  <p className="mt-4 border-t border-[#e4dec9] pt-3 font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                  <p className="mt-4 border-t border-[#dce5d8] pt-3 font-mono text-[11px] font-semibold tracking-wider text-[#558b2f] uppercase">
                     {item.verificationNote}
                   </p>
                 ) : null}

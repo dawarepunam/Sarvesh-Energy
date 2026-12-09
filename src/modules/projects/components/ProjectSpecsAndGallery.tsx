@@ -14,24 +14,24 @@ export function ProjectSpecifications({
   if (!specifications || specifications.length === 0) return null;
 
   return (
-    <section className="bg-[#f2ede4] py-14">
+    <section className="bg-[#f1f5ef] py-14">
       <div className={styles.inner}>
-        <h2 className="font-display text-3xl font-semibold text-[#121312]">
+        <h2 className="font-display text-3xl font-semibold text-[#08291a]">
           Technical Specifications
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {specifications.map((spec, idx) => (
             <div
               key={`${spec.label}-${idx}`}
-              className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-5 shadow-xs"
+              className="rounded-xl border border-[#dce5d8] bg-[#ffffff] p-5 shadow-xs"
             >
               <p className="text-xs font-medium tracking-wide text-[#6b6d69] uppercase">
                 {spec.label}
               </p>
-              <p className="mt-2 font-mono text-xl font-bold text-[#121312]">
+              <p className="mt-2 font-mono text-xl font-bold text-[#08291a]">
                 {spec.value}
                 {spec.unit ? (
-                  <span className="ml-1 text-sm font-medium text-[#9a7b3e]">
+                  <span className="ml-1 text-sm font-medium text-[#558b2f]">
                     {spec.unit}
                   </span>
                 ) : null}

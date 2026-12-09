@@ -33,10 +33,10 @@ export function FutureGrowthPreview({ data }: { data?: ShowcaseSectionData | nul
               {FUTURE_PILLARS.map((pillar) => (
                 <div
                   key={pillar.label}
-                  className="inline-flex items-center gap-2 rounded-md border border-[#e4dec9] bg-[#f2ede4]/80 px-3 py-2 text-xs"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#dce5d8] bg-[#f1f5ef]/80 px-3 py-2 text-xs"
                 >
-                  <span className="font-semibold text-[#121312]">{pillar.label}</span>
-                  <span className="font-mono text-[10px] text-[#9a7b3e] uppercase">
+                  <span className="font-semibold text-[#08291a]">{pillar.label}</span>
+                  <span className="font-mono text-[10px] text-[#558b2f] uppercase">
                     · {pillar.status}
                   </span>
                 </div>
@@ -46,7 +46,7 @@ export function FutureGrowthPreview({ data }: { data?: ShowcaseSectionData | nul
             <div className="mt-7">
               <Link
                 href={data.cta?.href || "/future-growth"}
-                className="inline-flex items-center gap-2 rounded-md border border-[#121312] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#121312] hover:text-[#faf8f3]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#08291a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#08291a] hover:text-[#f9faf8]"
               >
                 <span>{data.cta?.label || "Explore Growth Roadmap"}</span>
                 <ArrowRight className="h-4 w-4" />

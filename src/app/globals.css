@@ -109,7 +109,7 @@ h6 {
 
 .btn-solar-gradient {
   background-color: var(--color-champagne-gold);
-  color: #121312;
+  color: #08291a;
   box-shadow: 0 8px 20px -10px rgba(200, 164, 93, 0.45);
   transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 }

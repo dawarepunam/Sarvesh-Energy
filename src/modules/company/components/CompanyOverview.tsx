@@ -33,11 +33,11 @@ export function CompanyOverview({ data }: { data?: OverviewSectionData | null })
         <div className="grid items-start gap-12 lg:grid-cols-12">
           <Reveal className="lg:col-span-6">
             {data.eyebrow ? (
-              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
+              <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#558b2f] uppercase">
                 {data.eyebrow}
               </p>
             ) : null}
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#08291a] sm:text-4xl">
               {data.title}
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-[#2a2c2a]">{data.summary}</p>
@@ -49,12 +49,12 @@ export function CompanyOverview({ data }: { data?: OverviewSectionData | null })
           <div className="grid gap-4 lg:col-span-6">
             {HERITAGE_PILLARS.map((pillar, idx) => (
               <Reveal key={pillar.num} delay={idx * 0.06}>
-                <div className="flex items-start gap-4 rounded-xl border border-[#e4dec9] bg-[#ffffff] p-5 shadow-xs transition hover:border-[#c8a45d]">
-                  <span className="font-mono text-xs font-bold text-[#9a7b3e]">
+                <div className="flex items-start gap-4 rounded-xl border border-[#dce5d8] bg-[#ffffff] p-5 shadow-xs transition hover:border-[#8bc34a]">
+                  <span className="font-mono text-xs font-bold text-[#558b2f]">
                     {pillar.num}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-[#121312]">
+                    <h3 className="font-display text-xl font-semibold text-[#08291a]">
                       {pillar.title}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-[#464844]">

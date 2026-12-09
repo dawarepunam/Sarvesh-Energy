@@ -3,8 +3,8 @@
   min-height: 350px;
   display: flex;
   align-items: flex-end;
-  background-color: #121312;
-  color: #faf8f3;
+  background-color: #08291a;
+  color: #f9faf8;
   overflow: hidden;
   padding: 4.5rem 0 3.5rem;
 }
@@ -28,19 +28,19 @@
 .stageButton {
   text-align: left;
   border-radius: 10px;
-  border: 1px solid #e4dec9;
+  border: 1px solid #dce5d8;
   background-color: #ffffff;
   padding: 1.15rem;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .stageButton:hover {
-  border-color: #c8a45d;
+  border-color: #8bc34a;
   transform: translateY(-2px);
 }
 
 .stageButtonActive {
-  border-color: #c8a45d;
-  background-color: #121312;
-  color: #faf8f3;
+  border-color: #8bc34a;
+  background-color: #08291a;
+  color: #f9faf8;
 }

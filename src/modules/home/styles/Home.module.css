@@ -131,7 +131,7 @@
   aspect-ratio: 16 / 10;
   border-radius: 12px;
   overflow: hidden;
-  background-color: #1b1d1b;
+  background-color: #0d3b26;
   border: 1px solid rgba(200, 164, 93, 0.28);
   box-shadow: 0 24px 48px -24px rgba(18, 19, 18, 0.35);
 }
@@ -161,7 +161,7 @@
 .darkCardSurface {
   border-radius: 12px;
   border: 1px solid rgba(250, 248, 243, 0.12);
-  background-color: #1b1d1b;
+  background-color: #0d3b26;
   box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.45);
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }

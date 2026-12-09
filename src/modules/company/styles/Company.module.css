@@ -3,8 +3,8 @@
   min-height: 380px;
   display: flex;
   align-items: flex-end;
-  background-color: #121312;
-  color: #faf8f3;
+  background-color: #08291a;
+  color: #f9faf8;
   overflow: hidden;
   padding: 4.5rem 0 3.5rem;
 }
@@ -27,17 +27,17 @@
 
 .section {
   padding: 4.75rem 0;
-  background-color: #faf8f3;
+  background-color: #f9faf8;
 }
 
 .sectionMuted {
   padding: 4.75rem 0;
-  background-color: #f2ede4;
+  background-color: #f1f5ef;
 }
 
 .leaderCard {
   border-radius: 12px;
-  border: 1px solid #e4dec9;
+  border: 1px solid #dce5d8;
   background-color: #ffffff;
   overflow: hidden;
   box-shadow: 0 8px 24px -16px rgba(18, 19, 18, 0.1);
@@ -46,6 +46,6 @@
 
 .leaderCard:hover {
   transform: translateY(-4px);
-  border-color: #c8a45d;
+  border-color: #8bc34a;
   box-shadow: 0 20px 40px -18px rgba(18, 19, 18, 0.18);
 }

@@ -28,14 +28,14 @@ export function ContactHero({ hero }: { hero?: HeroSectionData | null }) {
       <div className={styles.inner}>
         <Breadcrumbs items={[{ label: "Contact" }]} light />
         {hero?.eyebrow ? (
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
             {hero.eyebrow}
           </p>
         ) : null}
-        <h1 className="mt-3 max-w-3xl font-display text-3xl font-semibold text-[#faf8f3] sm:text-5xl">
+        <h1 className="mt-3 max-w-3xl font-display text-3xl font-semibold text-[#f9faf8] sm:text-5xl">
           {heading}
         </h1>
-        <p className="mt-4 max-w-2xl text-base text-[#faf8f3]/82 sm:text-lg">
+        <p className="mt-4 max-w-2xl text-base text-[#f9faf8]/82 sm:text-lg">
           {subheading}
         </p>
       </div>
@@ -68,10 +68,10 @@ export function ContactInformation({
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#558b2f] uppercase">
           Corporate Channels
         </p>
-        <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312] sm:text-4xl">
+        <h2 className="mt-2 font-display text-3xl font-semibold text-[#08291a] sm:text-4xl">
           {title || "Get in Touch"}
         </h2>
         {description ? (
@@ -84,17 +84,17 @@ export function ContactInformation({
           {details.map((item, idx) => (
             <div
               key={`${item.title}-${idx}`}
-              className="flex items-start gap-4 rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-5"
+              className="flex items-start gap-4 rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-5"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
                 <ChannelIcon type={item.channelType} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-[#121312]">{item.title}</h3>
+                <h3 className="text-sm font-semibold text-[#08291a]">{item.title}</h3>
                 {item.href ? (
                   <a
                     href={item.href}
-                    className="mt-1 block text-sm font-medium text-[#9a7b3e] hover:underline"
+                    className="mt-1 block text-sm font-medium text-[#558b2f] hover:underline"
                   >
                     {item.value}
                   </a>
@@ -109,22 +109,22 @@ export function ContactInformation({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-[#e4dec9] bg-[#f2ede4] p-6 text-sm text-[#464844]">
+        <div className="rounded-xl border border-[#dce5d8] bg-[#f1f5ef] p-6 text-sm text-[#464844]">
           Corporate office details are currently unavailable.
         </div>
       )}
 
       {/* Embedded Corporate Office Location Map */}
-      <div className="overflow-hidden rounded-xl border border-[#e4dec9] bg-[#ffffff]">
-        <div className="flex items-center justify-between border-b border-[#e4dec9] bg-[#f2ede4]/60 px-4 py-3">
-          <span className="font-mono text-[11px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+      <div className="overflow-hidden rounded-xl border border-[#dce5d8] bg-[#ffffff]">
+        <div className="flex items-center justify-between border-b border-[#dce5d8] bg-[#f1f5ef]/60 px-4 py-3">
+          <span className="font-mono text-[11px] font-semibold tracking-wider text-[#558b2f] uppercase">
             Agarkar Nagar, Pune – 411001
           </span>
           <a
             href="https://www.openstreetmap.org/?mlat=18.5246&mlon=73.8756#map=16/18.5246/73.8756"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-xs font-semibold text-[#121312] hover:text-[#9a7b3e]"
+            className="text-xs font-semibold text-[#08291a] hover:text-[#558b2f]"
           >
             Open Larger Map
           </a>

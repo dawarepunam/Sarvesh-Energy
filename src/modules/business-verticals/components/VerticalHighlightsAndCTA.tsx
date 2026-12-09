@@ -19,23 +19,23 @@ export function VerticalHighlights({
     <section className={styles.section}>
       <div className={styles.inner}>
         <Reveal>
-          <h2 className="font-display text-3xl font-semibold text-[#121312]">
+          <h2 className="font-display text-3xl font-semibold text-[#08291a]">
             {title || "Vertical Capabilities"}
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, idx) => (
             <Reveal key={`${item.title}-${idx}`} delay={idx * 0.05}>
-              <article className="rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-6 transition hover:border-[#c8a45d]">
-                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
+              <article className="rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-6 transition hover:border-[#8bc34a]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
                   <DynamicIcon name={item.iconName} className="h-5 w-5" />
                 </div>
                 {item.metric ? (
-                  <p className="mt-4 font-mono text-xl font-bold text-[#121312]">
+                  <p className="mt-4 font-mono text-xl font-bold text-[#08291a]">
                     {item.metric}
                   </p>
                 ) : null}
-                <h3 className="mt-2 font-display text-xl font-semibold text-[#121312]">
+                <h3 className="mt-2 font-display text-xl font-semibold text-[#08291a]">
                   {item.title}
                 </h3>
                 {item.description ? (
@@ -56,7 +56,7 @@ export function VerticalCTA({ data }: { data?: CallToActionData | null }) {
   return (
     <section className="pb-20">
       <div className={styles.inner}>
-        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+        <div className="rounded-xl border border-[#8bc34a]/30 bg-[#08291a] p-8 text-[#f9faf8] sm:p-12">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">{data.title}</h2>
           {data.description ? (
             <p className="mt-3 max-w-2xl text-base text-[#faf9f6]/80">

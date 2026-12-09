@@ -18,7 +18,7 @@ export function ProjectCard({
       onClick={() => onSelect?.(project)}
       className={`${styles.card} group flex h-full w-full flex-col text-left`}
     >
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1b1d1b]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0d3b26]">
         <StrapiImage
           media={project.heroImage}
           fallbackAlt={project.title}
@@ -27,18 +27,18 @@ export function ProjectCard({
           sizes="(max-width: 768px) 100vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#e2c88c]">
+        <span className="absolute left-3 top-3 rounded border border-[#8bc34a]/40 bg-[#08291a]/88 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#a5d66b]">
           {project.projectStatus}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
         <div className="flex items-center justify-between gap-2 text-[11px] font-semibold">
-          <span className="font-mono text-[#9a7b3e] uppercase">{project.projectType}</span>
-          <span className="font-mono text-[#121312]">{project.capacityLabel}</span>
+          <span className="font-mono text-[#558b2f] uppercase">{project.projectType}</span>
+          <span className="font-mono text-[#08291a]">{project.capacityLabel}</span>
         </div>
 
-        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
           {project.title}
         </h2>
 
@@ -46,12 +46,12 @@ export function ProjectCard({
           {project.summary}
         </p>
 
-        <div className="mt-4 flex items-center justify-between border-t border-[#e4dec9] pt-3 text-xs text-[#6b6d69]">
+        <div className="mt-4 flex items-center justify-between border-t border-[#dce5d8] pt-3 text-xs text-[#6b6d69]">
           <span className="inline-flex items-center gap-1 truncate">
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#9a7b3e]" />
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-[#558b2f]" />
             <span className="truncate">{project.location}</span>
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+          <span className="inline-flex shrink-0 items-center gap-1 font-semibold text-[#08291a] group-hover:text-[#558b2f]">
             Details <ArrowRight className="h-3.5 w-3.5" />
           </span>
         </div>

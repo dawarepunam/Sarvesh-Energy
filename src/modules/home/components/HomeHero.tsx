@@ -130,11 +130,11 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
                 </span>
               </div>
 
-              <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-[#faf8f3] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]">
+              <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-[#f9faf8] sm:text-6xl lg:text-[4.25rem] lg:leading-[1.06]">
                 {current.heading}
               </h1>
 
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#faf8f3]/85 sm:text-lg">
+              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#f9faf8]/85 sm:text-lg">
                 {current.subheading}
               </p>
             </motion.div>
@@ -158,7 +158,7 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
         </div>
 
         {/* Cinematic Slider Controls */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#faf8f3]/15 pt-5">
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[#f9faf8]/15 pt-5">
           <div className="flex items-center gap-2" role="tablist" aria-label="Hero slides">
             {slides.map((slide, idx) => (
               <button
@@ -175,7 +175,7 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
                 }`}
               />
             ))}
-            <span className="ml-3 font-mono text-xs text-[#faf8f3]/70">
+            <span className="ml-3 font-mono text-xs text-[#f9faf8]/70">
               0{activeIndex + 1} / 0{slides.length}
             </span>
           </div>
@@ -185,7 +185,7 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
               aria-label={isPlaying ? "Pause hero slideshow" : "Play hero slideshow"}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#faf8f3]/20 bg-[#121312]/60 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#f9faf8]/20 bg-[#08291a]/60 text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
             >
               {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
             </button>
@@ -193,7 +193,7 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
               type="button"
               onClick={goPrev}
               aria-label="Previous slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#faf8f3]/20 bg-[#121312]/60 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#f9faf8]/20 bg-[#08291a]/60 text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
             >
               <ChevronLeft className="h-4 w-4" />
             </button>
@@ -201,7 +201,7 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
               type="button"
               onClick={goNext}
               aria-label="Next slide"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#faf8f3]/20 bg-[#121312]/60 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#f9faf8]/20 bg-[#08291a]/60 text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
             >
               <ChevronRight className="h-4 w-4" />
             </button>
@@ -219,14 +219,14 @@ export function HomeHero({ hero }: { hero: HeroSectionData }) {
                 <div className="font-mono text-xl font-bold text-[#8bc34a] sm:text-2xl">
                   {stat.value}
                   {stat.unit ? (
-                    <span className="ml-1 text-sm font-medium text-[#faf8f3]/80">
+                    <span className="ml-1 text-sm font-medium text-[#f9faf8]/80">
                       {stat.unit}
                     </span>
                   ) : null}
                 </div>
-                <div className="mt-1 text-sm font-medium text-[#faf8f3]">{stat.label}</div>
+                <div className="mt-1 text-sm font-medium text-[#f9faf8]">{stat.label}</div>
                 {stat.verificationNote ? (
-                  <div className="mt-0.5 text-xs text-[#faf8f3]/65">
+                  <div className="mt-0.5 text-xs text-[#f9faf8]/65">
                     {stat.verificationNote}
                   </div>
                 ) : null}

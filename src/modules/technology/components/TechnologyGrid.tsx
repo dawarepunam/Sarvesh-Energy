@@ -21,7 +21,7 @@ export function TechnologyCard({
       onClick={() => onSelect?.(item)}
       className={`${styles.card} group flex h-full w-full flex-col text-left`}
     >
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1b1d1b]">
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0d3b26]">
         <StrapiImage
           media={item.coverImage}
           fallbackAlt={item.title}
@@ -30,22 +30,22 @@ export function TechnologyCard({
           sizes="(max-width: 768px) 100vw, 25vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <span className="absolute left-3 top-3 rounded border border-[#c8a45d]/40 bg-[#121312]/88 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#e2c88c]">
+        <span className="absolute left-3 top-3 rounded border border-[#8bc34a]/40 bg-[#08291a]/88 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#a5d66b]">
           {item.deploymentStatus}
         </span>
       </div>
 
       <div className="flex flex-1 flex-col p-4">
-        <span className="font-mono text-[10px] font-semibold tracking-wider text-[#9a7b3e] uppercase">
+        <span className="font-mono text-[10px] font-semibold tracking-wider text-[#558b2f] uppercase">
           {item.category}
         </span>
-        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+        <h2 className="mt-1.5 font-display text-xl font-semibold text-[#08291a] group-hover:text-[#558b2f]">
           {item.title}
         </h2>
         <p className="mt-1.5 line-clamp-2 flex-1 text-xs leading-relaxed text-[#464844]">
           {item.summary}
         </p>
-        <span className="mt-4 inline-flex items-center gap-1.5 border-t border-[#e4dec9] pt-3 text-xs font-semibold text-[#121312] group-hover:text-[#9a7b3e]">
+        <span className="mt-4 inline-flex items-center gap-1.5 border-t border-[#dce5d8] pt-3 text-xs font-semibold text-[#08291a] group-hover:text-[#558b2f]">
           <span>View Details</span>
           <ArrowRight className="h-3.5 w-3.5" />
         </span>
@@ -123,19 +123,19 @@ export function TechnologyGrid({
       {/* Slide-Over Technical Details Sidebar */}
       {selected ? (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#121312]/70 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-[#08291a]/70 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label={selected.title}
           onClick={() => setSelected(null)}
         >
           <aside
-            className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#c8a45d]/30 bg-[#faf8f3] text-[#121312] shadow-2xl"
+            className="relative flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-[#8bc34a]/30 bg-[#f9faf8] text-[#08291a] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#e4dec9] bg-[#121312] px-6 py-4 text-[#faf8f3]">
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#dce5d8] bg-[#08291a] px-6 py-4 text-[#f9faf8]">
               <div>
-                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#c8a45d] uppercase">
+                <p className="font-mono text-[11px] font-semibold tracking-wider text-[#8bc34a] uppercase">
                   {selected.category} · {selected.deploymentStatus}
                 </p>
                 <h2 className="mt-0.5 font-display text-2xl font-semibold">
@@ -146,14 +146,14 @@ export function TechnologyGrid({
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Close technology details"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#faf8f3]/20 text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#c8a45d]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#f9faf8]/20 text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#8bc34a]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             <div className="space-y-6 p-6">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#e4dec9] bg-[#1b1d1b]">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#dce5d8] bg-[#0d3b26]">
                 <StrapiImage
                   media={selected.coverImage}
                   fallbackAlt={selected.title}
@@ -165,7 +165,7 @@ export function TechnologyGrid({
               </div>
 
               <div>
-                <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
                   Technical Overview
                 </p>
                 <p className="mt-2 text-base leading-relaxed text-[#2a2c2a]">
@@ -174,22 +174,22 @@ export function TechnologyGrid({
               </div>
 
               {selected.features && selected.features.length > 0 ? (
-                <div className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-5">
-                  <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                <div className="rounded-xl border border-[#dce5d8] bg-[#ffffff] p-5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
                     Key Specifications
                   </p>
                   <div className="mt-3 space-y-3">
                     {selected.features.map((feat, idx) => (
                       <div
                         key={`${feat.title}-${idx}`}
-                        className="border-b border-[#e4dec9] pb-3 last:border-b-0 last:pb-0"
+                        className="border-b border-[#dce5d8] pb-3 last:border-b-0 last:pb-0"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-[#121312]">
+                          <span className="font-semibold text-[#08291a]">
                             {feat.title}
                           </span>
                           {feat.metric ? (
-                            <span className="rounded bg-[#f2ede4] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#9a7b3e]">
+                            <span className="rounded bg-[#f1f5ef] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#558b2f]">
                               {feat.metric}
                             </span>
                           ) : null}
@@ -206,8 +206,8 @@ export function TechnologyGrid({
               ) : null}
 
               {selected.benefits && selected.benefits.length > 0 ? (
-                <div className="rounded-xl border border-[#e4dec9] bg-[#f2ede4]/70 p-5">
-                  <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+                <div className="rounded-xl border border-[#dce5d8] bg-[#f1f5ef]/70 p-5">
+                  <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
                     Operational &amp; Yield Benefits
                   </p>
                   <ul className="mt-3 space-y-2.5">
@@ -216,9 +216,9 @@ export function TechnologyGrid({
                         key={`${b.title}-${idx}`}
                         className="flex items-start gap-2.5 text-sm text-[#2a2c2a]"
                       >
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#9a7b3e]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#558b2f]" />
                         <div>
-                          <span className="font-semibold text-[#121312]">
+                          <span className="font-semibold text-[#08291a]">
                             {b.title}:{" "}
                           </span>
                           <span>{b.description}</span>
@@ -229,17 +229,17 @@ export function TechnologyGrid({
                 </div>
               ) : null}
 
-              <div className="flex flex-wrap gap-3 border-t border-[#e4dec9] pt-5">
+              <div className="flex flex-wrap gap-3 border-t border-[#dce5d8] pt-5">
                 <Link
                   href="/contact?category=Technology%20%26%20Engineering#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-5 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
                 >
                   <span>Enquire on This Technology</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href={`/technology/${selected.slug}`}
-                  className="inline-flex items-center rounded-md border border-[#e4dec9] bg-[#ffffff] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+                  className="inline-flex items-center rounded-md border border-[#dce5d8] bg-[#ffffff] px-5 py-3 text-sm font-semibold text-[#08291a] transition hover:border-[#8bc34a]"
                 >
                   Open Full Page
                 </Link>

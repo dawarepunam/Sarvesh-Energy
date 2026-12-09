@@ -44,13 +44,13 @@ export function SustainabilityPreview({ data }: { data?: ShowcaseSectionData | n
               {ESG_PILLARS.map(({ label, note, Icon }) => (
                 <div
                   key={label}
-                  className="flex items-start gap-3 rounded-lg border border-[#e4dec9] bg-[#ffffff] p-3.5"
+                  className="flex items-start gap-3 rounded-lg border border-[#dce5d8] bg-[#ffffff] p-3.5"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#121312] text-[#c8a45d]">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#08291a] text-[#8bc34a]">
                     <Icon className="h-4 w-4" />
                   </div>
                   <div>
-                    <p className="text-sm font-semibold text-[#121312]">{label}</p>
+                    <p className="text-sm font-semibold text-[#08291a]">{label}</p>
                     <p className="mt-0.5 text-xs text-[#6b6d69]">{note}</p>
                   </div>
                 </div>
@@ -60,7 +60,7 @@ export function SustainabilityPreview({ data }: { data?: ShowcaseSectionData | n
             <div className="mt-7">
               <Link
                 href={data.cta?.href || "/sustainability"}
-                className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-6 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-6 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
               >
                 <span>{data.cta?.label || "Explore Sustainability"}</span>
                 <ArrowRight className="h-4 w-4" />

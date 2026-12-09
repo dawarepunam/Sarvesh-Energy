@@ -3,8 +3,8 @@
   min-height: 360px;
   display: flex;
   align-items: flex-end;
-  background-color: #121312;
-  color: #faf8f3;
+  background-color: #08291a;
+  color: #f9faf8;
   overflow: hidden;
   padding: 4.5rem 0 3.5rem;
 }
@@ -27,10 +27,10 @@
 
 .section {
   padding: 4.75rem 0;
-  background-color: #faf8f3;
+  background-color: #f9faf8;
 }
 
 .sectionMuted {
   padding: 4.75rem 0;
-  background-color: #f2ede4;
+  background-color: #f1f5ef;
 }

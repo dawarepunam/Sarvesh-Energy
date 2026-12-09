@@ -16,24 +16,24 @@ export function CapacitySection({
   if (!section && (!metrics || metrics.length === 0)) return null;
 
   return (
-    <section id="generation-capacity" className="bg-[#121312] py-20 text-[#faf8f3]">
+    <section id="generation-capacity" className="bg-[#08291a] py-20 text-[#f9faf8]">
       <div className={styles.inner}>
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <Reveal className="max-w-2xl">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
               {section?.eyebrow || "Generation Capacity"}
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#faf8f3] sm:text-4xl">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#f9faf8] sm:text-4xl">
               {section?.title || "Portfolio & Generation Capacity"}
             </h2>
             {section?.summary ? (
-              <p className="mt-3 text-base text-[#faf8f3]/80">{section.summary}</p>
+              <p className="mt-3 text-base text-[#f9faf8]/80">{section.summary}</p>
             ) : null}
           </Reveal>
 
           <Link
             href="/contact?category=Generation%20Capacity#enquiry-form"
-            className="inline-flex items-center gap-2 self-start rounded-md bg-[#c8a45d] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+            className="inline-flex items-center gap-2 self-start rounded-md bg-[#8bc34a] px-5 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
           >
             <span>Enquire on Capacity</span>
             <ArrowRight className="h-4 w-4" />
@@ -53,8 +53,8 @@ export function CapacitySection({
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {metrics.map((metric, idx) => (
               <Reveal key={`${metric.label}-${idx}`} delay={idx * 0.06}>
-                <div className="rounded-xl border border-[#c8a45d]/25 bg-[#1b1d1b] p-6 transition hover:border-[#c8a45d]/60">
-                  <div className="font-mono text-3xl font-bold text-[#c8a45d]">
+                <div className="rounded-xl border border-[#8bc34a]/25 bg-[#0d3b26] p-6 transition hover:border-[#8bc34a]/60">
+                  <div className="font-mono text-3xl font-bold text-[#8bc34a]">
                     {metric.value}
                     {metric.unit ? (
                       <span className="ml-1 text-base font-medium text-[#faf9f6]/75">

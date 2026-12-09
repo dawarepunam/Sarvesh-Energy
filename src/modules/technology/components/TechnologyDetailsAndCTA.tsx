@@ -106,18 +106,18 @@ export function TechnologyBenefits({
   if (!benefits || benefits.length === 0) return null;
 
   return (
-    <section className="bg-[#f2ede4] py-14">
+    <section className="bg-[#f1f5ef] py-14">
       <div className={styles.inner}>
-        <h2 className="font-display text-3xl font-semibold text-[#121312]">
+        <h2 className="font-display text-3xl font-semibold text-[#08291a]">
           Operational &amp; Yield Benefits
         </h2>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((benefit, idx) => (
             <div
               key={`${benefit.title}-${idx}`}
-              className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6"
+              className="rounded-xl border border-[#dce5d8] bg-[#ffffff] p-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#121312] text-[#c8a45d]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-md bg-[#08291a] text-[#8bc34a]">
                 <DynamicIcon name={benefit.iconName} className="h-5 w-5" />
               </div>
               <h3 className="mt-4 font-display text-lg font-semibold text-[#0f1412]">
@@ -136,26 +136,26 @@ export function TechnologyCTA({ title }: { title?: string }) {
   return (
     <section className="py-14">
       <div className={styles.inner}>
-        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+        <div className="rounded-xl border border-[#8bc34a]/30 bg-[#08291a] p-8 text-[#f9faf8] sm:p-12">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">
             {title
               ? `Discuss ${title} Engineering`
               : "Discuss Technical Specifications with Our Engineering Team"}
           </h2>
-          <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
+          <p className="mt-3 max-w-2xl text-sm text-[#f9faf8]/80 sm:text-base">
             Connect with Sarvesh Energy for engineering evaluations, plant design, or grid integration inquiries.
           </p>
           <div className="mt-6 flex flex-wrap gap-4">
             <Link
               href="/contact?category=Technology%20%26%20Engineering#enquiry-form"
-              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
             >
               <span>Enquire Now</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/technology"
-              className="inline-flex items-center rounded-md border border-[#faf8f3]/30 px-6 py-3 text-sm font-semibold text-[#faf8f3] transition hover:border-[#c8a45d] hover:text-[#e2c88c]"
+              className="inline-flex items-center rounded-md border border-[#f9faf8]/30 px-6 py-3 text-sm font-semibold text-[#f9faf8] transition hover:border-[#8bc34a] hover:text-[#a5d66b]"
             >
               All Technologies
             </Link>

@@ -11,24 +11,24 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <section className="bg-[#121312] py-16 text-[#faf8f3] sm:py-20">
+      <section className="bg-[#08291a] py-16 text-[#f9faf8] sm:py-20">
         <div className="mx-auto max-w-[1280px] px-5">
-          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#c8a45d] uppercase">
+          <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#8bc34a] uppercase">
             Corporate Governance &amp; Legal
           </p>
           <h1 className="mt-3 font-display text-4xl font-semibold sm:text-5xl">
             Privacy Policy
           </h1>
-          <p className="mt-4 max-w-2xl text-base text-[#faf8f3]/78">
+          <p className="mt-4 max-w-2xl text-base text-[#f9faf8]/78">
             Sarvesh Energy Private Ltd. is committed to handling corporate enquiries and visitor communications responsibly.
           </p>
         </div>
       </section>
 
-      <section className="bg-[#faf8f3] py-14 text-[#121312] sm:py-16">
+      <section className="bg-[#f9faf8] py-14 text-[#08291a] sm:py-16">
         <div className="mx-auto max-w-[900px] space-y-8 px-5 text-base leading-relaxed text-[#464844]">
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#121312]">
+            <h2 className="font-display text-2xl font-semibold text-[#08291a]">
               1. Information We Collect
             </h2>
             <p className="mt-2">
@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#121312]">
+            <h2 className="font-display text-2xl font-semibold text-[#08291a]">
               2. How We Use Information
             </h2>
             <p className="mt-2">
@@ -46,14 +46,14 @@ export default function PrivacyPolicyPage() {
           </div>
 
           <div>
-            <h2 className="font-display text-2xl font-semibold text-[#121312]">
+            <h2 className="font-display text-2xl font-semibold text-[#08291a]">
               3. Contact for Privacy Questions
             </h2>
             <p className="mt-2">
               For questions regarding this Privacy Policy, please contact Sarvesh Energy Private Ltd. at{" "}
               <a
                 href="mailto:contact@sarveshenergy.in"
-                className="font-semibold text-[#9a7b3e] hover:underline"
+                className="font-semibold text-[#558b2f] hover:underline"
               >
                 contact@sarveshenergy.in
               </a>{" "}
@@ -61,10 +61,10 @@ export default function PrivacyPolicyPage() {
             </p>
           </div>
 
-          <div className="border-t border-[#e4dec9] pt-6">
+          <div className="border-t border-[#dce5d8] pt-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#121312] hover:text-[#9a7b3e]"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#08291a] hover:text-[#558b2f]"
             >
               <ArrowLeft className="h-4 w-4" />
               <span>Return to Home</span>

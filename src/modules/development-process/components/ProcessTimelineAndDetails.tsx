@@ -118,7 +118,7 @@ export function ProcessDetails({
           type="button"
           onClick={onNext}
           disabled={!hasNext}
-          className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-4 py-2.5 text-sm font-semibold text-[#faf8f3] transition enabled:hover:bg-[#c8a45d] enabled:hover:text-[#121312] disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-4 py-2.5 text-sm font-semibold text-[#f9faf8] transition enabled:hover:bg-[#8bc34a] enabled:hover:text-[#08291a] disabled:opacity-40"
         >
           <span>Next Stage</span>
           <ArrowRight className="h-4 w-4" />
@@ -158,12 +158,12 @@ export function ProcessTimeline({
   const activeStage = sorted[currentIndex];
 
   return (
-    <section className="bg-[#f2ede4] py-16">
+    <section className="bg-[#f1f5ef] py-16">
       <div className={styles.inner}>
-        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
+        <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#558b2f] uppercase">
           {eyebrow || "5-Stage Lifecycle"}
         </p>
-        <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312]">
+        <h2 className="mt-2 font-display text-3xl font-semibold text-[#08291a]">
           {title || "End-to-End Project Delivery Framework"}
         </h2>
 
@@ -194,19 +194,19 @@ export function ProcessCTA({ data }: { data?: CallToActionData | null }) {
   return (
     <section className="py-16">
       <div className={styles.inner}>
-        <div className="rounded-xl border border-[#c8a45d]/30 bg-[#121312] p-8 text-[#faf8f3] sm:p-12">
+        <div className="rounded-xl border border-[#8bc34a]/30 bg-[#08291a] p-8 text-[#f9faf8] sm:p-12">
           <h2 className="font-display text-3xl font-semibold sm:text-4xl">
             {data?.title || "Partner with Sarvesh Energy Across Every Project Stage"}
           </h2>
           {data?.description ? (
-            <p className="mt-3 max-w-2xl text-sm text-[#faf8f3]/80 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm text-[#f9faf8]/80 sm:text-base">
               {data.description}
             </p>
           ) : null}
           <div className="mt-6">
             <Link
               href={data?.primaryButton?.href || "/contact#enquiry-form"}
-              className="inline-flex items-center gap-2 rounded-md bg-[#c8a45d] px-6 py-3 text-sm font-semibold text-[#121312] transition hover:bg-[#e2c88c]"
+              className="inline-flex items-center gap-2 rounded-md bg-[#8bc34a] px-6 py-3 text-sm font-semibold text-[#08291a] transition hover:bg-[#a5d66b]"
             >
               <span>{data?.primaryButton?.label || "Enquire Now"}</span>
               <ArrowRight className="h-4 w-4" />

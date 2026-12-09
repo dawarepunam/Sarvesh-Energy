@@ -64,7 +64,7 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
 
           <Link
             href={data.cta?.href || "/development-process"}
-            className="inline-flex items-center gap-2 self-start rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+            className="inline-flex items-center gap-2 self-start rounded-md bg-[#08291a] px-5 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
           >
             <span>{data.cta?.label || "Full Development Process"}</span>
             <ArrowRight className="h-4 w-4" />
@@ -74,7 +74,7 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
         {/* 5-Stage Connected Interactive Timeline */}
         <div className="relative mt-10">
           <div
-            className="pointer-events-none absolute top-6 left-8 right-8 hidden h-px bg-[#c8a45d]/40 lg:block"
+            className="pointer-events-none absolute top-6 left-8 right-8 hidden h-px bg-[#8bc34a]/40 lg:block"
             aria-hidden="true"
           />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
@@ -88,23 +88,23 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
                   onClick={() => setActiveIdx(idx)}
                   className={`relative flex flex-col items-start rounded-xl border p-5 text-left transition ${
                     isSelected
-                      ? "border-[#c8a45d] bg-[#121312] text-[#faf8f3] shadow-lg"
-                      : "border-[#e4dec9] bg-[#ffffff] text-[#121312] hover:border-[#c8a45d]"
+                      ? "border-[#8bc34a] bg-[#08291a] text-[#f9faf8] shadow-lg"
+                      : "border-[#dce5d8] bg-[#ffffff] text-[#08291a] hover:border-[#8bc34a]"
                   }`}
                 >
                   <div className="flex w-full items-center justify-between">
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-full border ${
                         isSelected
-                          ? "border-[#c8a45d] bg-[#c8a45d] text-[#121312]"
-                          : "border-[#e4dec9] bg-[#faf8f3] text-[#9a7b3e]"
+                          ? "border-[#8bc34a] bg-[#8bc34a] text-[#08291a]"
+                          : "border-[#dce5d8] bg-[#f9faf8] text-[#558b2f]"
                       }`}
                     >
                       <Icon className="h-4 w-4" />
                     </span>
                     <span
                       className={`font-mono text-xs font-semibold ${
-                        isSelected ? "text-[#e2c88c]" : "text-[#6b6d69]"
+                        isSelected ? "text-[#a5d66b]" : "text-[#6b6d69]"
                       }`}
                     >
                       {stage.num}
@@ -115,7 +115,7 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
                   </h3>
                   <p
                     className={`mt-2 text-xs leading-relaxed ${
-                      isSelected ? "text-[#faf8f3]/80" : "text-[#464844]"
+                      isSelected ? "text-[#f9faf8]/80" : "text-[#464844]"
                     }`}
                   >
                     {stage.note}
@@ -126,7 +126,7 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
           </div>
         </div>
 
-        <div className="mt-8 grid items-center gap-8 rounded-xl border border-[#e4dec9] bg-[#ffffff] p-6 lg:grid-cols-12 lg:p-8">
+        <div className="mt-8 grid items-center gap-8 rounded-xl border border-[#dce5d8] bg-[#ffffff] p-6 lg:grid-cols-12 lg:p-8">
           <div className="lg:col-span-5">
             <div className={styles.mediaFrame}>
               <StrapiImage
@@ -140,10 +140,10 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
             </div>
           </div>
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs font-semibold tracking-wider text-[#9a7b3e] uppercase">
+            <p className="font-mono text-xs font-semibold tracking-wider text-[#558b2f] uppercase">
               Active Stage {active.num} of 05
             </p>
-            <h3 className="mt-2 font-display text-2xl font-semibold text-[#121312] sm:text-3xl">
+            <h3 className="mt-2 font-display text-2xl font-semibold text-[#08291a] sm:text-3xl">
               {active.title}
             </h3>
             <p className="mt-3 text-base leading-relaxed text-[#464844]">
@@ -152,7 +152,7 @@ export function DevelopmentProcessPreview({ data }: { data?: ShowcaseSectionData
             <div className="mt-6">
               <Link
                 href="/development-process"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-[#121312] transition hover:text-[#9a7b3e]"
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#08291a] transition hover:text-[#558b2f]"
               >
                 <span>Explore Complete 5-Stage Lifecycle</span>
                 <ArrowRight className="h-4 w-4" />

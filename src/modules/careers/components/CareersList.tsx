@@ -174,11 +174,11 @@ export function JobListing({
             ))}
           </div>
         ) : (
-          <div className="rounded-xl border border-[#e4dec9] bg-[#ffffff] p-8 text-center sm:p-12">
-            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#9a7b3e] uppercase">
+          <div className="rounded-xl border border-[#dce5d8] bg-[#ffffff] p-8 text-center sm:p-12">
+            <p className="font-mono text-xs font-semibold tracking-[0.16em] text-[#558b2f] uppercase">
               Talent &amp; Recruitment
             </p>
-            <h2 className="mt-2 font-display text-3xl font-semibold text-[#121312]">
+            <h2 className="mt-2 font-display text-3xl font-semibold text-[#08291a]">
               No Current Active Openings
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#464844]">
@@ -189,14 +189,14 @@ export function JobListing({
             <div className="mt-7 flex flex-wrap justify-center gap-4">
               <a
                 href="mailto:contact@sarveshenergy.in?subject=Career%20Expression%20of%20Interest"
-                className="inline-flex items-center gap-2 rounded-md bg-[#121312] px-5 py-3 text-sm font-semibold text-[#faf8f3] transition hover:bg-[#c8a45d] hover:text-[#121312]"
+                className="inline-flex items-center gap-2 rounded-md bg-[#08291a] px-5 py-3 text-sm font-semibold text-[#f9faf8] transition hover:bg-[#8bc34a] hover:text-[#08291a]"
               >
                 <span>Share Profile via Email</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <Link
                 href="/contact"
-                className="inline-flex items-center rounded-md border border-[#e4dec9] bg-[#faf8f3] px-5 py-3 text-sm font-semibold text-[#121312] transition hover:border-[#c8a45d]"
+                className="inline-flex items-center rounded-md border border-[#dce5d8] bg-[#f9faf8] px-5 py-3 text-sm font-semibold text-[#08291a] transition hover:border-[#8bc34a]"
               >
                 Corporate Contact
               </Link>
