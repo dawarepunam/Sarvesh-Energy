@@ -1,0 +1,22 @@
+@use '../../../../styles/admin/tokens' as *;
+@use '../../../../styles/admin/mixins' as *;
+
+.topActions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.addBtn {
+  @include button-primary;
+}
+
+.orderBtns {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.orderBtn {
+  @include button-secondary;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.75rem;
+}

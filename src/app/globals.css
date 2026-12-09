@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+:root {
+  --color-forest-950: #070b14;
+  --color-forest-900: #0b1120;
+  --color-forest-800: #131c31;
+  --color-forest-700: #1e293b;
+  --color-emerald-500: #f26722;
+  --color-emerald-400: #ffb830;
+
+  --color-charcoal-950: #0f172a;
+  --color-charcoal-900: #1e293b;
+  --color-charcoal-700: #334155;
+  --color-charcoal-500: #64748b;
+
+  --color-warm-white: #f8fafc;
+  --color-warm-surface: #f1f5f9;
+  --color-warm-border: #e2e8f0;
+
+  --color-solar-gold: #c89738;
+  --color-solar-gold-light: #e1ba68;
+  --color-solar-amber: #f26722;
+  --color-solar-glow: #ffb830;
+  --color-solar-soft: #f7efe0;
+
+  --background: var(--color-warm-white);
+  --foreground: var(--color-charcoal-950);
+
+  --container-max: 1280px;
+  --header-height: 82px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-jakarta);
+  --font-mono: var(--font-jetbrains);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  line-height: 1.65;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+::selection {
+  background-color: rgba(200, 151, 56, 0.22);
+  color: var(--color-forest-950);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-solar-gold);
+  outline-offset: 2px;
+}
+
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.bg-luxury-pattern {
+  background-image: radial-gradient(rgba(200, 151, 56, 0.14) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.btn-solar-gradient {
+  background: linear-gradient(135deg, var(--color-solar-glow) 0%, var(--color-solar-amber) 100%);
+  color: #061610;
+  box-shadow: 0 10px 24px -10px rgba(242, 103, 34, 0.55);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-solar-gradient:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 14px 30px -10px rgba(242, 103, 34, 0.7);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,135 @@
+@use 'tokens' as *;
+
+@mixin focus-ring {
+  outline: 2px solid $gold-500;
+  outline-offset: 2px;
+}
+
+@mixin card-surface {
+  background-color: $surface-white;
+  border: 1px solid $ivory-200;
+  border-radius: $radius-md;
+  box-shadow: $shadow-xs;
+}
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: $radius-sm;
+  font-family: $font-sans;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease,
+    box-shadow 0.18s ease, opacity 0.18s ease;
+  text-decoration: none;
+  border: 1px solid transparent;
+
+  &:focus-visible {
+    @include focus-ring;
+  }
+
+  &:disabled {
+    opacity: 0.58;
+    cursor: not-allowed;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: $forest-900;
+  color: $ivory-50;
+  padding: 0.65rem 1.1rem;
+
+  &:hover:not(:disabled) {
+    background-color: $forest-800;
+  }
+}
+
+@mixin button-gold {
+  @include button-base;
+  background-color: $gold-500;
+  color: $forest-950;
+  padding: 0.65rem 1.1rem;
+
+  &:hover:not(:disabled) {
+    background-color: $gold-400;
+  }
+}
+
+@mixin button-secondary {
+  @include button-base;
+  background-color: $surface-white;
+  color: $charcoal-950;
+  border-color: $ivory-200;
+  padding: 0.625rem 1rem;
+
+  &:hover:not(:disabled) {
+    background-color: $ivory-100;
+    border-color: $ivory-300;
+  }
+}
+
+@mixin button-danger {
+  @include button-base;
+  background-color: $danger-600;
+  color: $surface-white;
+  padding: 0.625rem 1rem;
+
+  &:hover:not(:disabled) {
+    background-color: $danger-700;
+  }
+}
+
+@mixin input-field {
+  width: 100%;
+  border-radius: $radius-sm;
+  border: 1px solid $ivory-300;
+  background-color: $surface-white;
+  color: $charcoal-950;
+  font-family: $font-sans;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  padding: 0.625rem 0.85rem;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+
+  &::placeholder {
+    color: $charcoal-400;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $forest-700;
+    box-shadow: 0 0 0 3px rgba(28, 84, 62, 0.14);
+  }
+}
+
+@mixin tablet-up {
+  @media (min-width: 768px) {
+    @content;
+  }
+}
+
+@mixin desktop-up {
+  @media (min-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin skeleton-shimmer {
+  background: linear-gradient(90deg, $ivory-100 25%, $ivory-200 50%, $ivory-100 75%);
+  background-size: 200% 100%;
+  animation: adminShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes adminShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,66 @@
+@use '../../../../styles/admin/tokens' as *;
+@use '../../../../styles/admin/mixins' as *;
+
+.headerCard {
+  @include card-surface;
+  padding: 1.25rem 1.4rem;
+  border-left: 4px solid $forest-900;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.25rem;
+
+  @include tablet-up {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: $emerald-600;
+  text-decoration: none;
+  margin-bottom: 0.35rem;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $emerald-500;
+}
+
+.title {
+  margin: 0.25rem 0 0;
+  font-family: $font-display;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: $charcoal-950;
+}
+
+.description {
+  margin: 0.35rem 0 0;
+  font-size: 0.86rem;
+  color: $charcoal-500;
+  max-width: 680px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}

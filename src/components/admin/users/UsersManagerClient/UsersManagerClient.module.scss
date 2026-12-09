@@ -1,0 +1,90 @@
+@use '../../../../styles/admin/tokens' as *;
+@use '../../../../styles/admin/mixins' as *;
+
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.addBtn {
+  @include button-gold;
+}
+
+.tableCard {
+  @include card-surface;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+.table th {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: $charcoal-500;
+  background-color: $ivory-50;
+  border-bottom: 1px solid $ivory-200;
+}
+
+.table td {
+  padding: 0.9rem 1rem;
+  font-size: 0.86rem;
+  border-bottom: 1px solid $ivory-100;
+  vertical-align: middle;
+}
+
+.btnSecondary {
+  @include button-secondary;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.76rem;
+}
+
+.rolesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+
+  @include tablet-up {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.roleCard {
+  @include card-surface;
+  padding: 1rem;
+}
+
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: $z-modal;
+  background-color: rgba(6, 22, 16, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal {
+  width: min(500px, 100%);
+  background-color: $surface-white;
+  border-radius: $radius-lg;
+  border: 1px solid $ivory-200;
+  box-shadow: $shadow-lg;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input {
+  @include input-field;
+}

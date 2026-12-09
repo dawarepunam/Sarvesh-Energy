@@ -1,0 +1,43 @@
+@use '../../../../styles/admin/tokens' as *;
+@use '../../../../styles/admin/mixins' as *;
+
+.panel {
+  @include card-surface;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.iconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: $radius-md;
+  background-color: $ivory-100;
+  color: $forest-800;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-family: $font-display;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: $charcoal-950;
+}
+
+.description {
+  margin: 0.45rem 0 0;
+  max-width: 440px;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: $charcoal-500;
+}
+
+.action {
+  margin-top: 1.25rem;
+}

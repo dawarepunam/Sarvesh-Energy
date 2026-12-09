@@ -1,0 +1,43 @@
+.hero {
+  background: radial-gradient(circle at 85% 20%, rgba(242, 103, 34, 0.14), transparent 45%),
+    linear-gradient(135deg, #070b14 0%, #0b1120 60%, #131c31 100%);
+  color: #f8fafc;
+  padding: 4.5rem 0 3.5rem;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.filterBar {
+  background-color: #f1f5f9;
+  background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 1.5rem 0;
+}
+
+.card {
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -14px rgba(15, 23, 42, 0.12);
+  transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+}
+
+.card img {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card:hover img {
+  transform: scale(1.04);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 151, 56, 0.65);
+  box-shadow: 0 20px 40px -18px rgba(15, 23, 42, 0.22);
+}

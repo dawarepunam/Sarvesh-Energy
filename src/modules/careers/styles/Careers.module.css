@@ -1,0 +1,41 @@
+.hero {
+  background: linear-gradient(135deg, #061610 0%, #0c291e 60%, #133c2c 100%);
+  color: #faf9f6;
+  padding: 4.5rem 0 3.5rem;
+}
+
+.inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.card {
+  border-radius: 14px;
+  border: 1px solid #e2ded3;
+  background-color: #faf9f6;
+  padding: 1.5rem;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #277957;
+  box-shadow: 0 16px 28px -20px rgba(12, 41, 30, 0.3);
+}
+
+.input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #d5d0c4;
+  background-color: #faf9f6;
+  padding: 0.68rem 0.85rem;
+  font-size: 0.92rem;
+  color: #0f1412;
+}
+
+.input:focus {
+  border-color: #0c291e;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(39, 121, 87, 0.14);
+}

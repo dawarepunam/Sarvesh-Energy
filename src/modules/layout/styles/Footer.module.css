@@ -1,0 +1,124 @@
+.footer {
+  background-color: #070b14;
+  color: rgba(248, 250, 252, 0.86);
+  border-top: 1px solid rgba(225, 186, 104, 0.16);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 4rem 1.25rem 2.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+  }
+}
+
+.brandHeading {
+  font-family: var(--font-jakarta), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #faf9f6;
+}
+
+.description {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(250, 249, 246, 0.72);
+  max-width: 34ch;
+}
+
+.colTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e1ba68;
+  margin-bottom: 1rem;
+}
+
+.linkList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.footerLink {
+  font-size: 0.9rem;
+  color: rgba(250, 249, 246, 0.78);
+  transition: color 0.18s ease;
+}
+
+.footerLink:hover {
+  color: #e1ba68;
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.contactItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.contactLabel {
+  font-size: 0.75rem;
+  color: rgba(250, 249, 246, 0.55);
+}
+
+.socialRow {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.socialBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.75rem;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.07);
+  font-size: 0.78rem;
+  color: #faf9f6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.socialBadge:hover {
+  background-color: #c89738;
+  color: #061610;
+}
+
+.bottomBar {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: rgba(250, 249, 246, 0.62);
+}
+
+@media (min-width: 768px) {
+  .bottomBar {
+    flex-direction: row;
+    align-items: center;
+  }
+}

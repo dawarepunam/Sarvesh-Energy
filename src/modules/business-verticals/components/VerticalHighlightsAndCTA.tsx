@@ -1,0 +1,79 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import type { CallToActionData } from "@/types/strapi";
+import type { BusinessHighlight } from "../types/business.types";
+import { DynamicIcon } from "@/components/ui/DynamicIcon";
+import { Reveal } from "@/components/ui/Reveal";
+import styles from "../styles/BusinessVerticals.module.css";
+
+export function VerticalHighlights({
+  title,
+  items,
+}: {
+  title?: string | null;
+  items?: BusinessHighlight[] | null;
+}) {
+  if (!items || items.length === 0) return null;
+
+  return (
+    <section className={styles.section}>
+      <div className={styles.inner}>
+        <Reveal>
+          <h2 className="font-display text-3xl font-bold text-[#0f1412]">
+            {title || "Vertical Capabilities"}
+          </h2>
+        </Reveal>
+        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item, idx) => (
+            <Reveal key={`${item.title}-${idx}`} delay={idx * 0.05}>
+              <article className="rounded-xl border border-[#e2ded3] bg-[#f2f0ea] p-6">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-[#0c291e] text-[#e1ba68]">
+                  <DynamicIcon name={item.iconName} className="h-5 w-5" />
+                </div>
+                {item.metric ? (
+                  <p className="mt-4 font-mono text-xl font-bold text-[#0c291e]">
+                    {item.metric}
+                  </p>
+                ) : null}
+                <h3 className="mt-2 font-display text-lg font-semibold text-[#0f1412]">
+                  {item.title}
+                </h3>
+                {item.description ? (
+                  <p className="mt-2 text-sm text-[#33403a]">{item.description}</p>
+                ) : null}
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function VerticalCTA({ data }: { data?: CallToActionData | null }) {
+  if (!data) return null;
+
+  return (
+    <section className="pb-20">
+      <div className={styles.inner}>
+        <div className="rounded-2xl bg-[#0c291e] p-8 text-[#faf9f6] sm:p-12">
+          <h2 className="font-display text-2xl font-bold sm:text-3xl">{data.title}</h2>
+          {data.description ? (
+            <p className="mt-3 max-w-2xl text-base text-[#faf9f6]/80">
+              {data.description}
+            </p>
+          ) : null}
+          <div className="mt-6 flex flex-wrap gap-4">
+            <Link
+              href={data.primaryButton?.href || "/contact#enquiry-form"}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#c89738] px-6 py-3 text-sm font-semibold text-[#061610]"
+            >
+              <span>{data.primaryButton?.label || "Enquire Now"}</span>
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

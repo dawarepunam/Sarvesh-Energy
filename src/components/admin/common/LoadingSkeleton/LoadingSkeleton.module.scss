@@ -1,0 +1,74 @@
+@use '../../../../styles/admin/tokens' as *;
+@use '../../../../styles/admin/mixins' as *;
+
+.shellWrap {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr;
+  background-color: $ivory-50;
+
+  @include desktop-up {
+    grid-template-columns: $sidebar-width 1fr;
+  }
+}
+
+.sidebarSkeleton {
+  display: none;
+  background-color: $forest-950;
+  padding: 1.25rem;
+
+  @include desktop-up {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+.sidebarBar {
+  height: 36px;
+  border-radius: $radius-sm;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.contentWrap {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.headerSkeleton {
+  height: 52px;
+  border-radius: $radius-md;
+  @include skeleton-shimmer;
+}
+
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.cardBox {
+  height: 112px;
+  border-radius: $radius-md;
+  @include skeleton-shimmer;
+}
+
+.tableBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.row {
+  height: 44px;
+  border-radius: $radius-sm;
+  @include skeleton-shimmer;
+}
+
+.block {
+  height: 180px;
+  border-radius: $radius-md;
+  @include skeleton-shimmer;
+}
